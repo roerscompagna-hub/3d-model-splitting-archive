@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # 内核可能在产物主目录的兄弟目录，也可能在固定绝对路径（桌面副本的情况）
 _CANDIDATES = [
     os.path.join(os.path.dirname(HERE), "18-分件Agent内核"),
-    r"<LOCAL_PATH>\18-分件Agent内核",
+    r"<LOCAL_PATH>",
 ]
 KERNEL = next((p for p in _CANDIDATES if os.path.isdir(p)), None)
 if KERNEL is None:
@@ -77,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
         sys.stderr.write("[bridge] " + (fmt % args) + "\n")
 
     def _cors(self):
-        # file:// 打开的页面 Origin 是 null；允许它读，也处理 Chrome 的私有网络预检
+        # fil<LOCAL_PATH> 打开的页面 Origin 是 null；允许它读，也处理 Chrome 的私有网络预检
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Private-Network", "true")
         self.send_header("Cache-Control", "no-store")
@@ -136,6 +136,6 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print("内核:", KERNEL)
-    print("页面: http://127.0.0.1:%d/" % PORT)
+    print("页面: htt<LOCAL_PATH>" % PORT)
     print("Ctrl+C 结束。这个服务只监听本机，不联网。")
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

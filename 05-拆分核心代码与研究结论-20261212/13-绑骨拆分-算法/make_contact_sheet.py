@@ -21,8 +21,8 @@ img = Image.new("RGB", (W, H), (24, 27, 36))
 d = ImageDraw.Draw(img)
 
 def font(sz, bold=False):
-    for p in (r"C:\Windows\Fonts\msyhbd.ttc" if bold else r"C:\Windows\Fonts\msyh.ttc",
-              r"C:\Windows\Fonts\simhei.ttf", r"C:\Windows\Fonts\arial.ttf"):
+    for p in (r"<LOCAL_PATH>" if bold else r"<LOCAL_PATH>",
+              r"<LOCAL_PATH>", r"<LOCAL_PATH>"):
         if os.path.exists(p):
             return ImageFont.truetype(p, sz)
     return ImageFont.load_default()

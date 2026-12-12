@@ -42,9 +42,9 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
-LAB = r"<LOCAL_PATH>\04-分件结构分析\parts_struct\_labels.npz"
+LAB = r"<LOCAL_PATH>"
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONT = "C:/Windows/Fonts/msyh.ttc"
+FONT = "<LOCAL_PATH>"
 
 
 # ---------------------------------------------------------------- 折线工具

@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-L9 = r"<LOCAL_PATH>\12-交互式画线分割"
+L9 = r"<LOCAL_PATH>"
 SRC_PY = os.path.join(L9, "gen_seam_draw.py")
 NEW_PY = os.path.join(HERE, "gen_seam_draw_new.py")
 
@@ -23,11 +23,11 @@ src = src.replace(
     '数据：04-分件结构分析/parts_struct/_labels.npz（V/F/L，9 万面）',
     '数据：15-新模型画线分割链路/new_model_lod.npz（新 STL 焊接后 90k LOD 代理）')
 src = src.replace(
-    'OUT = r"D:\\workbuddy产物\\12-交互式画线分割"',
-    'OUT = r"D:\\workbuddy产物\\15-新模型画线分割链路"')
+    'OUT = r"<LOCAL_PATH>"',
+    'OUT = r"<LOCAL_PATH>"')
 src = src.replace(
-    'LAB = r"D:\\workbuddy产物\\04-分件结构分析\\parts_struct\\_labels.npz"',
-    'LAB = r"D:\\workbuddy产物\\15-新模型画线分割链路\\new_model_lod.npz"')
+    'LAB = r"<LOCAL_PATH>"',
+    'LAB = r"<LOCAL_PATH>"')
 
 # 2) demo 水平切片移到模型中段（新模型 Z∈[0,101.18]，71 偏高且环可能很小）
 src = src.replace('Z0 = 71.0', 'Z0 = 50.6')
@@ -80,8 +80,8 @@ print("WROTE", NEW_PY, flush=True)
 
 r = subprocess.run([sys.executable, NEW_PY], cwd=HERE, capture_output=True,
                    text=True, encoding="utf-8", errors="replace")
-print("STDOUT:\n" + r.stdout[-4000:], flush=True)
+print("STDOU<LOCAL_PATH>" + r.stdout[-4000:], flush=True)
 if r.stderr:
-    print("STDERR:\n" + r.stderr[-3000:], flush=True)
+    print("STDER<LOCAL_PATH>" + r.stderr[-3000:], flush=True)
 print("EXIT", r.returncode, flush=True)
 sys.exit(r.returncode)

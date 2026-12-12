@@ -34,7 +34,7 @@ python -m agentcore explain last                   # 复盘：为什么走这条
 ## 快速开始
 
 ```bash
-cd "<LOCAL_PATH>/18-分件Agent内核"
+cd "<LOCAL_PATH>"
 
 # 1 看契约是否自洽，以及哪些活儿还没人干
 python -m agentcore doctor demo

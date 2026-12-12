@@ -65,7 +65,7 @@
     "volume_drift": 0.88274,
     "sample_overlap": 0.95436,
     "surface_signature_l1": 0.51516,
-    "input": "D:\\workbd\\step_probe\\rerun_20261203\\new_model\\model_x100_full.stl",
-    "output": "D:\\workbd\\step_probe\\rerun_20261203\\new_model\\runs\\B\\parts_assembly.glb"
+    "input": "<LOCAL_PATH>",
+    "output": "<LOCAL_PATH>"
   }
 }

@@ -25,9 +25,9 @@ from collections import defaultdict
 import numpy as np
 import trimesh
 
-OUT = r"<LOCAL_PATH>\12-交互式画线分割"
-LAB = r"<LOCAL_PATH>\1-分件建模与模型\04-分件结构分析\parts_struct\_labels.npz"
-THREE = r"<LOCAL_PATH>\4-研究调研与文献\09-最小证伪实验\vendor\three.module.js"
+OUT = r"<LOCAL_PATH>"
+LAB = r"<LOCAL_PATH>"
+THREE = r"<LOCAL_PATH>"
 os.makedirs(OUT, exist_ok=True)
 
 Q = 100.0

@@ -17,7 +17,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KERNEL = os.path.join(os.path.dirname(HERE), "18-分件Agent内核")
-DESKTOP = r"D:\Users\Desktop\zhuomian"
+DESKTOP = r"<LOCAL_PATH>"
 
 sys.path.insert(0, KERNEL)
 os.chdir(KERNEL)

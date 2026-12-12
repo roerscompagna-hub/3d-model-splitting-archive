@@ -96,7 +96,7 @@ SNAP3D（CMU）实测：
 > 本仓没有 git，0.2.0 迁移时三份 `SKILL.md` 被整篇重写，0.1.0 的旧断言已无法逐字回溯。
 > 从本节起，任何判定变更**追加一行到本表**，不覆盖旧段落；旧段落在原地标
 > `⚠️ 已证伪` / `⚠️ 已过时` / `⚠️ 已修复` / `⚠️ 口径误用`，并写明判错依据与现结论位置。
-> 第二大脑的集中台账：`D:\obsidian Two brain\wiki\concepts\ErrorAsExperience（判错结论即经验）.md`。
+> 第二大脑的集中台账：`<LOCAL_PATH> Two brain\wiki\concepts\ErrorAsExperience（判错结论即经验）.md`。
 
 | 标记 | 旧判定 | 判错依据 | 现结论在哪 |
 |---|---|---|---|

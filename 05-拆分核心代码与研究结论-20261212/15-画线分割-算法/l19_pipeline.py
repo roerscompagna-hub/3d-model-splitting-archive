@@ -20,7 +20,7 @@ import time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BLENDER = r"<LOCAL_PATH>\Edge Download\blender.exe"
+BLENDER = r"<LOCAL_PATH> Download\blender.exe"
 LOD_NF = 89954
 COPLANAR_RMS_MM = 0.5   # 相对模型高 101.18 mm 约 0.5%，超过则说明割线明显不在平面上
 MIN_LOOP_POINTS = 12

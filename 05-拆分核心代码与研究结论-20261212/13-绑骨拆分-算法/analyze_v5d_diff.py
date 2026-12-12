@@ -76,8 +76,8 @@ json.dump(out, open(os.path.join(HERE, "v5d_visibility_metrics.json"), "w",
                     encoding="utf-8"), ensure_ascii=False, indent=2)
 
 # ---- 差异放大证据图 ----
-f1 = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", 23)
-f2 = ImageFont.truetype(r"C:\Windows\Fonts\msyh.ttc", 17)
+f1 = ImageFont.truetype(r"<LOCAL_PATH>", 23)
+f2 = ImageFont.truetype(r"<LOCAL_PATH>", 17)
 panels = []
 for title, mask, a, b, stat in [
         ("结构加强筋", m_detail, base, detail, s_detail),

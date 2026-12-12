@@ -235,7 +235,7 @@ python check_terms.py
 已示范：`skills/part-semantics/SKILL.md` 把曾被删掉的「调用前自查」段**按原样恢复并标记**，
 现行规程放在它后面，两者并存。
 
-第二大脑的集中台账：`D:\obsidian Two brain\wiki\concepts\ErrorAsExperience（判错结论即经验）.md`。
+第二大脑的集中台账：`<LOCAL_PATH> Two brain\wiki\concepts\ErrorAsExperience（判错结论即经验）.md`。
 
 ## 九、与另两个仓的关系
 
@@ -254,7 +254,7 @@ python check_terms.py
 不装、不复制。每次要用时让 agent 读那一份：
 
 ```
-读 <LOCAL_PATH>\19-分件技能\skills\joint-design\SKILL.md，
+读 <LOCAL_PATH>
 然后按它的判据检查这次连接设计。
 ```
 
@@ -266,7 +266,7 @@ python check_terms.py
 ### 方式 B：装成个人技能（一次装好，长期可用）
 
 ```bash
-cp -r "<LOCAL_PATH>/19-分件技能/skills/"* ~/.workbuddy/skills/
+cp -r "<LOCAL_PATH>"* ~/.workbuddy/skills/
 ```
 
 装完后，这些技能会按 `description` 里的触发词自动匹配。我的 `description` 是照

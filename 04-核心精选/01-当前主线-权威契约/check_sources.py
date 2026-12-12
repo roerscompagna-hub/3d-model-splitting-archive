@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent
 K18 = ROOT / "18-分件Agent内核"
 K19 = ROOT / "19-分件技能"
 K20 = ROOT / "20-可视化Agent工作台"
-DESKTOP = Path(r"D:\Users\Desktop\zhuomian")
+DESKTOP = Path(r"<LOCAL_PATH>")
 
 # 工作区记忆不绑死某个会话目录：环境变量优先，其次依次找候选
 if "WB_MEMORY_MD" in os.environ:
@@ -33,7 +33,7 @@ if "WB_MEMORY_MD" in os.environ:
 else:
     MEMORY_CANDIDATES = [
         ROOT / ".workbuddy" / "memory" / "MEMORY.md",
-        Path(r"D:\workbd\2026-11-10-11-18-15\.workbuddy\memory\MEMORY.md"),
+        Path(r"<LOCAL_PATH>"),
     ]
 
 

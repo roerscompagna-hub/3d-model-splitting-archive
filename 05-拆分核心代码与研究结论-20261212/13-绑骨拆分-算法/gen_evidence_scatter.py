@@ -17,9 +17,9 @@ W = PAD + 2 * (CELL_W + PAD)
 H = TITLE + PAD + 2 * (CELL_H + HEAD + PAD)
 img = Image.new("RGB", (W, H), (22, 25, 34))
 d = ImageDraw.Draw(img)
-f_title = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", 23)
-f_head = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", 17)
-f_small = ImageFont.truetype(r"C:\Windows\Fonts\msyh.ttc", 15)
+f_title = ImageFont.truetype(r"<LOCAL_PATH>", 23)
+f_head = ImageFont.truetype(r"<LOCAL_PATH>", 17)
+f_small = ImageFont.truetype(r"<LOCAL_PATH>", 15)
 
 d.text((PAD + 4, 14), "实体互穿证据 · 红点 = 外挂件表面落在主体内部（穿模）",
        fill=(238, 240, 247), font=f_title)

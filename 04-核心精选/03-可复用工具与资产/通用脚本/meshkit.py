@@ -43,7 +43,7 @@ def _pymeshlab_python():
     env = os.environ.get("MESHKIT_MLAB_PY")
     if env and os.path.exists(env):
         return env
-    candidates = [sys.executable, r"D:\Mangshe\python.exe"]
+    candidates = [sys.executable, r"<LOCAL_PATH>"]
     for c in candidates:
         if not c or not os.path.exists(c):
             continue
@@ -390,7 +390,7 @@ def cmd_viewer(args):
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{args.title or mesh_name}</title>
-<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script type="module" src="http<LOCAL_PATH>"></script>
 <style>
  body{{margin:0;font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#1f2328;
       display:flex;flex-direction:column;align-items:center;min-height:100vh}}

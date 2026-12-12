@@ -1007,7 +1007,7 @@ def t25_implicit_value_dependency():
 # segment_semantic.requires，3.11 的示例却还写着旧值，而没有任何一步会报错。
 # 这里给带 CONTRACT-SNAPSHOT 标记的代码块做逐字段对账，并用负向实验证明它真会 FAIL。
 _SNAPSHOT_RE = re.compile(
-    r"<!--\s*CONTRACT-SNAPSHOT:\s*(\S+)\s*-->\s*"
+    r"<!--\s*CONTRACT-SNAPSHO<LOCAL_PATH>)\s*-->\s*"
     r"```json\s*(.*?)\s*```\s*"
     r"<!--\s*CONTRACT-SNAPSHOT-END\s*-->", re.S)
 

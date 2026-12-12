@@ -378,7 +378,7 @@ input,textarea,select{font:inherit;color:var(--tx);outline:none}
   <div class="work">
     <div class="canvas" id="canvas">
       <div id="world">
-        <svg id="wires" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="wires" xmlns="htt<LOCAL_PATH>"></svg>
         <div id="nodes"></div>
       </div>
       <div class="legend">
@@ -445,7 +445,7 @@ input,textarea,select{font:inherit;color:var(--tx);outline:none}
       <option value="openai">OpenAI 兼容 / DeepSeek</option>
       <option value="ollama">本地 Ollama</option>
     </select></div>
-    <div class="mrow"><label>接口地址</label><input id="apiBase" placeholder="https://api.deepseek.com/v1"></div>
+    <div class="mrow"><label>接口地址</label><input id="apiBase" placeholder="http<LOCAL_PATH>"></div>
     <div class="mrow"><label>模型名称</label><input id="apiModel" placeholder="deepseek-chat"></div>
     <div class="mrow"><label>API Key</label><input id="apiKey" type="password" autocomplete="off" placeholder="粘贴新 Key（不显示已存值）"><span class="unit"><input type="checkbox" id="apiShow" class="v-chk"> 显示</span></div>
     <div class="mstatus" id="apiStatus">读取中…</div>
@@ -493,8 +493,8 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------- 模型状态 ---------- */
 function providerName(p){return {mock:'演示（无需网络）',openai:'OpenAI 兼容',ollama:'本地 Ollama'}[p]||p}
 function defaults(p){
-  if(p==='ollama')return{base_url:'http://127.0.0.1:11434',model:'qwen2.5:7b'};
-  if(p==='openai')return{base_url:'https://api.deepseek.com/v1',model:'deepseek-chat'};
+  if(p==='ollama')return{base_url:'htt<LOCAL_PATH>',model:'qwen2.5:7b'};
+  if(p==='openai')return{base_url:'http<LOCAL_PATH>',model:'deepseek-chat'};
   return{base_url:'',model:'demo-worker'};
 }
 function modelState(m){
@@ -729,7 +729,7 @@ function resultNode(){
   b+=rowHTML({dir:'in',type:'value',label:'置信阈值',
     ctrl:num('r-conf',CFG.confidence==null?.6:CFG.confidence,0,1,.05)});
   b+=group('out','输出与落盘',3,
-      rowHTML({dir:'in',type:'value',label:'产物目录',hint:'D:\\workbuddy产物\\workbench'})+
+      rowHTML({dir:'in',type:'value',label:'产物目录',hint:'<LOCAL_PATH>'})+
       rowHTML({dir:'in',type:'value',label:'生成文件',ctrl:'<button class="n-export" id="r-export">⤓ 生成文件</button>'})+
       rowHTML({dir:'in',type:'bool',label:'自动展开答案',ctrl:chk('r-autoshow',CFG.auto_show_answer!==false)}));
   const foot=`<span><b>规划者复核后回传</b></span><span>STEP 3</span>`;
@@ -1581,7 +1581,7 @@ function switchPane(p){
 function currentFormat(){const el=document.getElementById('r-format');return el?el.value:(CFG&&CFG.result_format)||'markdown'}
 function updateFmtHint(){
   const f=currentFormat(),el=$('#fmtInfo');if(el)el.textContent='输出：'+fmtLabel(f);
-  const b=$('#btnExport');if(b)b.title='按当前格式「'+fmtLabel(f)+'」生成文件 → D:\\workbuddy产物\\workbench';
+  const b=$('#btnExport');if(b)b.title='按当前格式「'+fmtLabel(f)+'」生成文件 → <LOCAL_PATH>';
 }
 function collectExport(fmt){
   return {format:fmt,task:TASK||'',answer:LAST_ANSWER||'',events:EVENTS,
@@ -1630,7 +1630,7 @@ function formatPreview(ans){
   if(f==='text'||f==='markdown')return ans;
   return ans+'\n\n────────────────────\n当前输出格式：'+fmtLabel(f)+
     '\n点工具条「⤓ 导出」或结果节点「⤓ 生成文件」生成真实文件'+
-    '\n产物目录：D:\\workbuddy产物\\workbench';
+    '\n产物目录：<LOCAL_PATH>';
 }
 
 /* ============================================================

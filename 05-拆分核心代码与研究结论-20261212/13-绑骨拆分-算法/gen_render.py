@@ -98,7 +98,7 @@ def main():
     H = TOP + PANEL_H + 96
     out = Image.new("RGB", (W, H), "#FAFAF8")
     d = ImageDraw.Draw(out)
-    f = lambda s: ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", s)
+    f = lambda s: ImageFont.truetype("<LOCAL_PATH>", s)
     f28, f16, f13 = f(28), f(16), f(13)
     d.text((GAP, 22), "绑骨拆分 · 完整模型三视角", font=f28, fill="#20201E")
     d.text((GAP, 60), "872,584 顶点 / 1,745,172 三角面 / 23 件 / 23 骨   ·   正交投影 + z-buffer 实体渲染，未抽面",

@@ -6,7 +6,7 @@ import os
 import json
 import time
 
-BASE = r"<LOCAL_PATH>\13-绑骨拆分-23件刚性蒙皮"
+BASE = r"<LOCAL_PATH>"
 RATIO = 0.20
 T0 = time.time()
 bpy.ops.wm.open_mainfile(filepath=os.path.join(BASE, "parts_rigged.blend"))

@@ -10,7 +10,7 @@
 
 ## 一条结论的完整字段
 
-见 `<LOCAL_PATH>\.workbuddy\skills\fdm-print-decision-research\assets\handoff.template.json`。
+见 `<LOCAL_PATH>`。
 
 必填：`version / id / status / claim / process / confidence / evidence{source_id, locator, data} / boundaries / counterexamples / supersedes / economics{assembly_time, postprocess_cost, failure_rate}`。
 
@@ -19,9 +19,9 @@
 网站对话实现前，必须对每个 verified 条目重跑：
 
 ```bash
-python <LOCAL_PATH>/.workbuddy/skills/fdm-print-decision-research/scripts/verdict.py \
+python <LOCAL_PATH> \
   --manifest handoff/D-xxx.json \
-  --checks <LOCAL_PATH>/.workbuddy/skills/fdm-print-decision-research/assets/checks.template.json \
+  --checks <LOCAL_PATH> \
   --out <报告目录> --round 1 --label "交接验收"
 ```
 

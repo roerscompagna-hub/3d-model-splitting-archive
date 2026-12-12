@@ -1,6 +1,6 @@
 # 技能 ↔ 内核 术语映射（唯一对照表）
 
-> 内核：`<LOCAL_PATH>\18-分件Agent内核`，契约真源 `packs/split3d/manifest.json`。
+> 内核：`<LOCAL_PATH>`，契约真源 `packs/split3d/manifest.json`。
 > **本表锚定 `agentcore.pack/v1` 的 split3d `0.2.0`（2026-11-10 21:00）。**
 > 技能里出现任何工具 id / 事实 id，必须能在本表查到。自造 id = 静默失效。
 > 校验脚本：`check_terms.py`。**内核升版后它第一件事就会 FAIL**，看到 FAIL 先核对本表。

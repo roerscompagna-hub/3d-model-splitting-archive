@@ -1,6 +1,6 @@
 {
-  "input": "D:/workbd/step_probe/BOLT01_colored.glb",
-  "output_dir": "<LOCAL_PATH>/新思路研究skill/pipeline-evolver/BOLT01\\run_v2",
+  "input": "<LOCAL_PATH>",
+  "output_dir": "<LOCAL_PATH>",
   "started": "2026-12-03T13:54:20",
   "solidify": {
     "ok": true,
@@ -34,9 +34,9 @@
   },
   "gate": {
     "returncode": 0,
-    "stdout": "GEOMETRY GATE: PASS  failures=0\nreport -> <LOCAL_PATH>/新思路研究skill/pipeline-evolver/BOLT01\\gate_run_v2.json",
+    "stdout": "GEOMETRY GATE: PASS  failures=0\nreport -> <LOCAL_PATH>",
     "stderr": "",
-    "report": "<LOCAL_PATH>/新思路研究skill/pipeline-evolver/BOLT01\\gate_run_v2.json",
+    "report": "<LOCAL_PATH>",
     "state": "pass",
     "summary": {
       "input_bodies": 11,
@@ -46,8 +46,8 @@
       "volume_drift": 0.0,
       "sample_overlap": 1.0,
       "surface_signature_l1": 0.0,
-      "input": "D:\\workbd\\step_probe\\BOLT01_colored.glb",
-      "output": "D:\\workbuddy产物\\新思路研究skill\\pipeline-evolver\\BOLT01\\run_v2\\assembly.glb"
+      "input": "<LOCAL_PATH>",
+      "output": "<LOCAL_PATH>"
     },
     "failures": []
   },

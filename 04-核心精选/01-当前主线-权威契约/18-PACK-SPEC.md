@@ -322,8 +322,8 @@ packs/<包名>/
     "done_instances": ["arm_l"]    # 同一事实下已完成的其它实例
   },
   "artifacts": { "role": {"path":..., "bytes":..., "sha256":...} },
-  "run_dir":   "D:/.../runs/20261110-203742-e3c0",
-  "workspace": "D:/.../runs/20261110-203742-e3c0/work",
+  "run_dir":   "<LOCAL_PATH>",
+  "workspace": "<LOCAL_PATH>",
   "step":      7
 }
 ```
@@ -346,7 +346,7 @@ return {
     "values_global": {"...": ...},  # 可选：跨实例共享的值，见 4.4
     "evidence": {"faces": 194408, "volume_mm3": 12345.6},  # 进账本，供人复查
     "artifacts": [                   # 必须真在磁盘上，校验器会去 stat
-        {"role": "cut_part_A", "path": "D:/.../part_A.stl", "bytes": 123456}
+        {"role": "cut_part_A", "path": "<LOCAL_PATH>", "bytes": 123456}
     ],
     "metrics": {"parts": 2},
     "warnings": ["目标 2 份但只有 1 块，按块数切"],

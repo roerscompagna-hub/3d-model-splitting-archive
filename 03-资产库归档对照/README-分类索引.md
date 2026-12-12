@@ -77,7 +77,7 @@
 ## 状态 / 说明
 - **全部 7 篇 PDF 已下载完成并通过校验**（`%PDF` 头 + `%%EOF` 尾；MeshSeg/Chopper 曾因境外源站限速改用 MIT/UW 镜像补齐）。
 - 直链备份（源站限速时可换这些镜像）：
-  - MeshSeg: `http://sibgrapi.sid.inpe.br/col/sid.inpe.br/sibgrapi/2025/09.13.03.27/doc/Artigo_Meshseg_INPE.pdf`
-  - Chopper: `https://cdfg.mit.edu/pdf/journal/2012-luo-chopper-partitioning-models-into-3d-printable-parts.pdf`（MIT 镜像，较快）
-  - Interactive Partitioning: `https://yongjinliu.github.io/files/2018-Interactive-Partitioning-of-3D-Models-into-Printable-Parts.pdf`
-- 原始下载目录（含未分类副本）：`<LOCAL_PATH>\ego\ablesci-3dseg-20261030\papers`
+  - MeshSeg: `htt<LOCAL_PATH>`
+  - Chopper: `http<LOCAL_PATH>`（MIT 镜像，较快）
+  - Interactive Partitioning: `http<LOCAL_PATH>`
+- 原始下载目录（含未分类副本）：`<LOCAL_PATH>`

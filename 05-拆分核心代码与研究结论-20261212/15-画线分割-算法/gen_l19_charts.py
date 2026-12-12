@@ -24,7 +24,7 @@ ps = J("l19_pipeline_slanted.json")
 pf = J("l19_pipeline_frontend.json")
 probe = J("l19_lod_probe.json")
 
-FP = r"C:\Windows\Fonts\msyh.ttc"
+FP = r"<LOCAL_PATH>"
 f_t = ImageFont.truetype(FP, 36)
 f_h = ImageFont.truetype(FP, 25)
 f_n = ImageFont.truetype(FP, 20)

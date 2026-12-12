@@ -31,7 +31,7 @@ import trimesh
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 
-LAB = r"<LOCAL_PATH>\1-分件建模与模型\04-分件结构分析\parts_struct\_labels.npz"
+LAB = r"<LOCAL_PATH>"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 

@@ -7,7 +7,7 @@
 
 ## 一、交付物
 
-新 skill：`<LOCAL_PATH>/.workbuddy/skills/pipeline-evolver/`（8 个文件）
+新 skill：`<LOCAL_PATH>`（8 个文件）
 
 | 文件 | 作用 |
 |---|---|

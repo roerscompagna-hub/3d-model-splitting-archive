@@ -30,7 +30,7 @@
 
 - 120mm 高，11 件 7 色，实心体积 103 cm³，装配包围盒 73×31.5×120mm
 - 拆解树：头（面罩→双眼、天线）/ 躯干（胸核）/ 双臂 / 双腿
-- 构建：`python colorparts/build.py bolt01`（用 D:/Mangshe/python.exe）
+- 构建：`python colorparts/build.py bolt01`（用 <LOCAL_PATH>
 
 ## 目录
 
@@ -59,7 +59,7 @@ colorparts/
 - **可拆性已用 NDBG 判据验证**：37 件 / 9 批完全拆解，0 件锁死，
   26 件在装配态下 6 方向全被挡（互锁深度）。
 - 验证：单一有效实体 ×37 / 零干涉 / 彩色 STEP 回读 37/37 带色、8 色命中
-- 构建：`D:/Mangshe/python.exe colorparts/build2.py mk02`
+- 构建：`<LOCAL_PATH> colorparts/build2.py mk02`
 
 ## 可拆性判据（NDBG）
 

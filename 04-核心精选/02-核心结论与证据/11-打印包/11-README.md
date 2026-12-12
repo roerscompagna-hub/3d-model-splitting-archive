@@ -66,7 +66,7 @@
 ## 六、可复跑
 
 ```bash
-cd "<LOCAL_PATH>\11-分件打印交付包"
+cd "<LOCAL_PATH>"
 python probe_assembly_fit.py     # 实测装配间隙 / 内侵 / 抽壳，写 assembly_check.json
 python gen_print_sheet.py        # A4 识别图 + PDF + CSV/MD 作业单 + print_data.json + mesh_preview.npz
 python gen_print_bundle.py       # 分色 3MF + 单文件离线手册 + threemf_check.json
@@ -81,4 +81,4 @@ python gen_print_bundle.py       # 分色 3MF + 单文件离线手册 + threemf_
 
 ---
 
-产物目录：`<LOCAL_PATH>\11-分件打印交付包`。按你的规矩，重点产物**未同步资产库**，需要的话我先列清单给你过目、确认后再传。
+产物目录：`<LOCAL_PATH>`。按你的规矩，重点产物**未同步资产库**，需要的话我先列清单给你过目、确认后再传。

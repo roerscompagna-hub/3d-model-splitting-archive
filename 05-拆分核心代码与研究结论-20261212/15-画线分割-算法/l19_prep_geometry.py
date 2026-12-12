@@ -15,7 +15,7 @@ import numpy as np
 import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = (r"<LOCAL_PATH>\微信\xwechat_files\<WXID>"
+SRC = (r"<LOCAL_PATH><WXID>"
        r"\msg\file\2026-11\SB_wBdvJktSEH-aT6fYHD(1).stl")
 SCALE = 100.0
 LOD_FACES = 90000

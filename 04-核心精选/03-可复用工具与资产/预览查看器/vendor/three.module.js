@@ -222,7 +222,7 @@ const WebGLCoordinateSystem = 2000;
 const WebGPUCoordinateSystem = 2001;
 
 /**
- * https://github.com/mrdoob/eventdispatcher.js/
+ * http<LOCAL_PATH>
  */
 
 class EventDispatcher {
@@ -314,7 +314,7 @@ let _seed = 1234567;
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
 
-// http://stackoverflow.com/questions/105034/how-to-create-a-guid-uuid-in-javascript/21963136#21963136
+// htt<LOCAL_PATH>
 function generateUUID() {
 
 	const d0 = Math.random() * 0xffffffff | 0;
@@ -338,7 +338,7 @@ function clamp( value, min, max ) {
 }
 
 // compute euclidean modulo of m % n
-// https://en.wikipedia.org/wiki/Modulo_operation
+// http<LOCAL_PATH>
 function euclideanModulo( n, m ) {
 
 	return ( ( n % m ) + m ) % m;
@@ -352,7 +352,7 @@ function mapLinear( x, a1, a2, b1, b2 ) {
 
 }
 
-// https://www.gamedev.net/tutorials/programming/general-and-gameplay-programming/inverse-lerp-a-super-useful-yet-often-overlooked-function-r5230/
+// http<LOCAL_PATH>
 function inverseLerp( x, y, value ) {
 
 	if ( x !== y ) {
@@ -367,28 +367,28 @@ function inverseLerp( x, y, value ) {
 
 }
 
-// https://en.wikipedia.org/wiki/Linear_interpolation
+// http<LOCAL_PATH>
 function lerp( x, y, t ) {
 
 	return ( 1 - t ) * x + t * y;
 
 }
 
-// http://www.rorydriscoll.com/2016/03/07/frame-rate-independent-damping-using-lerp/
+// htt<LOCAL_PATH>
 function damp( x, y, lambda, dt ) {
 
 	return lerp( x, y, 1 - Math.exp( - lambda * dt ) );
 
 }
 
-// https://www.desmos.com/calculator/vcsjnyz7x4
+// http<LOCAL_PATH>
 function pingpong( x, length = 1 ) {
 
 	return length - Math.abs( euclideanModulo( x, length * 2 ) - length );
 
 }
 
-// http://en.wikipedia.org/wiki/Smoothstep
+// htt<LOCAL_PATH>
 function smoothstep( x, min, max ) {
 
 	if ( x <= min ) return 0;
@@ -481,7 +481,7 @@ function floorPowerOfTwo( value ) {
 
 function setQuaternionFromProperEuler( q, a, b, c, order ) {
 
-	// Intrinsic Proper Euler Angles - see https://en.wikipedia.org/wiki/Euler_angles
+	// Intrinsic Proper Euler Angles - see http<LOCAL_PATH>
 
 	// rotations are applied to the axes in the order specified by 'order'
 	// rotation by angle 'a' is applied first, then by angle 'b', then by angle 'c'
@@ -1540,7 +1540,7 @@ function getTypedArray( type, buffer ) {
 
 function createElementNS( name ) {
 
-	return document.createElementNS( 'http://www.w3.org/1999/xhtml', name );
+	return document.createElementNS( 'htt<LOCAL_PATH>', name );
 
 }
 
@@ -1573,7 +1573,7 @@ function warnOnce( message ) {
  * Note that both sRGB and Display P3 use the sRGB transfer functions.
  *
  * Reference:
- * - http://www.russellcottrell.com/photo/matrixCalculator.htm
+ * - htt<LOCAL_PATH>
  */
 
 const LINEAR_SRGB_TO_LINEAR_DISPLAY_P3 = /*@__PURE__*/ new Matrix3().set(
@@ -1707,7 +1707,7 @@ class ImageUtils {
 
 	static getDataURL( image ) {
 
-		if ( /^data:/i.test( image.src ) ) {
+		if ( /^dat<LOCAL_PATH> image.src ) ) {
 
 			return image.src;
 
@@ -1994,7 +1994,7 @@ class Texture extends EventDispatcher {
 		this.generateMipmaps = true;
 		this.premultiplyAlpha = false;
 		this.flipY = true;
-		this.unpackAlignment = 4;	// valid values: 1, 2, 4, 8 (see http://www.khronos.org/opengles/sdk/docs/man/xhtml/glPixelStorei.xml)
+		this.unpackAlignment = 4;	// valid values: 1, 2, 4, 8 (see htt<LOCAL_PATH>)
 
 		if ( typeof colorSpace === 'string' ) {
 
@@ -2524,7 +2524,7 @@ class Vector4 {
 
 	setAxisAngleFromQuaternion( q ) {
 
-		// http://www.euclideanspace.com/maths/geometry/rotations/conversions/quaternionToAngle/index.htm
+		// htt<LOCAL_PATH>
 
 		// q is assumed to be normalized
 
@@ -2552,7 +2552,7 @@ class Vector4 {
 
 	setAxisAngleFromRotationMatrix( m ) {
 
-		// http://www.euclideanspace.com/maths/geometry/rotations/conversions/matrixToAngle/index.htm
+		// htt<LOCAL_PATH>
 
 		// assumes the upper 3x3 of m is a pure rotation matrix (i.e, unscaled)
 
@@ -3414,7 +3414,7 @@ class Quaternion {
 
 		const x = euler._x, y = euler._y, z = euler._z, order = euler._order;
 
-		// http://www.mathworks.com/matlabcentral/fileexchange/
+		// htt<LOCAL_PATH>
 		// 	20696-function-to-convert-between-dcm-euler-angles-quaternions-and-euler-vectors/
 		//	content/SpinCalc.m
 
@@ -3486,7 +3486,7 @@ class Quaternion {
 
 	setFromAxisAngle( axis, angle ) {
 
-		// http://www.euclideanspace.com/maths/geometry/rotations/conversions/angleToQuaternion/index.htm
+		// htt<LOCAL_PATH>
 
 		// assumes axis is normalized
 
@@ -3505,7 +3505,7 @@ class Quaternion {
 
 	setFromRotationMatrix( m ) {
 
-		// http://www.euclideanspace.com/maths/geometry/rotations/conversions/matrixToQuaternion/index.htm
+		// htt<LOCAL_PATH>
 
 		// assumes the upper 3x3 of m is a pure rotation matrix (i.e, unscaled)
 
@@ -3710,7 +3710,7 @@ class Quaternion {
 
 	multiplyQuaternions( a, b ) {
 
-		// from http://www.euclideanspace.com/maths/algebra/realNormedAlgebra/quaternions/code/index.htm
+		// from htt<LOCAL_PATH>
 
 		const qax = a._x, qay = a._y, qaz = a._z, qaw = a._w;
 		const qbx = b._x, qby = b._y, qbz = b._z, qbw = b._w;
@@ -3733,7 +3733,7 @@ class Quaternion {
 
 		const x = this._x, y = this._y, z = this._z, w = this._w;
 
-		// http://www.euclideanspace.com/maths/algebra/realNormedAlgebra/quaternions/slerp/
+		// htt<LOCAL_PATH>
 
 		let cosHalfTheta = w * qb._w + x * qb._x + y * qb._y + z * qb._z;
 
@@ -3803,7 +3803,7 @@ class Quaternion {
 
 	random() {
 
-		// Derived from http://planning.cs.uiuc.edu/node198.html
+		// Derived from htt<LOCAL_PATH>
 		// Note, this source uses w, x, y, z ordering,
 		// so we swap the order below.
 
@@ -4587,7 +4587,7 @@ class Vector3 {
 
 	randomDirection() {
 
-		// Derived from https://mathworld.wolfram.com/SpherePointPicking.html
+		// Derived from http<LOCAL_PATH>
 
 		const u = ( Math.random() - 0.5 ) * 2;
 		const t = Math.random() * Math.PI * 2;
@@ -5486,7 +5486,7 @@ class Ray {
 
 	distanceSqToSegment( v0, v1, optionalPointOnRay, optionalPointOnSegment ) {
 
-		// from https://github.com/pmjoniak/GeometricTools/blob/master/GTEngine/Include/Mathematics/GteDistRaySegment.h
+		// from http<LOCAL_PATH>
 		// It returns the min distance between the ray and the segment
 		// defined by v0 and v1
 		// It can also set two optional targets :
@@ -5782,7 +5782,7 @@ class Ray {
 
 		// Compute the offset origin, edges, and normal.
 
-		// from https://github.com/pmjoniak/GeometricTools/blob/master/GTEngine/Include/Mathematics/GteIntrRay3Triangle3.h
+		// from http<LOCAL_PATH>
 
 		_edge1.subVectors( b, a );
 		_edge2.subVectors( c, a );
@@ -6284,7 +6284,7 @@ class Matrix4 {
 		const n41 = te[ 3 ], n42 = te[ 7 ], n43 = te[ 11 ], n44 = te[ 15 ];
 
 		//TODO: make this more efficient
-		//( based on http://www.euclideanspace.com/maths/algebra/matrix/functions/inverse/fourD/index.htm )
+		//( based on htt<LOCAL_PATH> )
 
 		return (
 			n41 * (
@@ -6365,7 +6365,7 @@ class Matrix4 {
 
 	invert() {
 
-		// based on http://www.euclideanspace.com/maths/algebra/matrix/functions/inverse/fourD/index.htm
+		// based on htt<LOCAL_PATH>
 		const te = this.elements,
 
 			n11 = te[ 0 ], n21 = te[ 1 ], n31 = te[ 2 ], n41 = te[ 3 ],
@@ -6517,7 +6517,7 @@ class Matrix4 {
 
 	makeRotationAxis( axis, angle ) {
 
-		// Based on http://www.gamedev.net/reference/articles/article1199.asp
+		// Based on htt<LOCAL_PATH>
 
 		const c = Math.cos( angle );
 		const s = Math.sin( angle );
@@ -8195,7 +8195,7 @@ class Triangle {
 	}
 
 	// static/instance method to calculate barycentric coordinates
-	// based on: http://www.blackpawn.com/texts/pointinpoly/default.html
+	// based on: htt<LOCAL_PATH>
 	static getBarycoord( point, a, b, c, target ) {
 
 		_v0$1.subVectors( c, a );
@@ -8918,7 +8918,7 @@ class Color {
 
 		if ( colorSpace !== SRGBColorSpace ) {
 
-			// Requires CSS Color Module Level 4 (https://www.w3.org/TR/css-color-4/).
+			// Requires CSS Color Module Level 4 (http<LOCAL_PATH>).
 			return `color(${ colorSpace } ${ r.toFixed( 3 ) } ${ g.toFixed( 3 ) } ${ b.toFixed( 3 ) })`;
 
 		}
@@ -9701,7 +9701,7 @@ class MeshBasicMaterial extends Material {
 
 }
 
-// Fast Half Float Conversions, http://www.fox-toolkit.org/ftp/fasthalffloatconversion.pdf
+// Fast Half Float Conversions, htt<LOCAL_PATH>
 
 const _tables = /*@__PURE__*/ _generateTables();
 
@@ -10962,7 +10962,7 @@ class BufferGeometry extends EventDispatcher {
 		const index = this.index;
 		const attributes = this.attributes;
 
-		// based on http://www.terathon.com/code/tangent.html
+		// based on htt<LOCAL_PATH>
 		// (per vertex tangents)
 
 		if ( index === null ||
@@ -12244,7 +12244,7 @@ function getUnlitUniformColorSpace( renderer ) {
 
 	if ( renderer.getRenderTarget() === null ) {
 
-		// https://github.com/mrdoob/three.js/pull/23937#issuecomment-1111067398
+		// http<LOCAL_PATH>
 		return renderer.outputColorSpace;
 
 	}
@@ -12564,7 +12564,7 @@ class PerspectiveCamera extends Camera {
 	 */
 	setFocalLength( focalLength ) {
 
-		/** see {@link http://www.bobatkins.com/photography/technical/field_of_view.html} */
+		/** see {@link htt<LOCAL_PATH>} */
 		const vExtentSlope = 0.5 * this.getFilmHeight() / focalLength;
 
 		this.fov = RAD2DEG * 2 * Math.atan( vExtentSlope );
@@ -16334,7 +16334,7 @@ const _axisDirections = [
  * interpolate diffuse lighting while limiting sampling computation.
  *
  * Paper: Fast, Accurate Image-Based Lighting
- * https://drive.google.com/file/d/15y8r_UpKlU9SvV4ILb0C3qCPecS8pvLz/view
+ * http<LOCAL_PATH>
 */
 
 class PMREMGenerator {
@@ -18273,7 +18273,7 @@ function flatten( array, nBlocks, blockSize ) {
 
 	if ( firstElem <= 0 || firstElem > 0 ) return array;
 	// unoptimized: ! isNaN( firstElem )
-	// see http://jacksondunstan.com/articles/983
+	// see htt<LOCAL_PATH>
 
 	const n = nBlocks * blockSize;
 	let r = arrayCacheF32[ n ];
@@ -19359,7 +19359,7 @@ function WebGLShader( gl, type, string ) {
 
 }
 
-// From https://www.khronos.org/registry/webgl/extensions/KHR_parallel_shader_compile/
+// From http<LOCAL_PATH>
 const COMPLETION_STATUS_KHR = 0x91B1;
 
 let programIdCount = 0;
@@ -24793,7 +24793,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 					// The error INVALID_OPERATION is generated by texImage2D if format and internalformat are
 					// DEPTH_COMPONENT and type is not UNSIGNED_SHORT or UNSIGNED_INT
-					// (https://www.khronos.org/registry/webgl/extensions/WEBGL_depth_texture/)
+					// (http<LOCAL_PATH>)
 					if ( texture.type !== UnsignedShortType && texture.type !== UnsignedIntType ) {
 
 						console.warn( 'THREE.WebGLRenderer: Use UnsignedShortType or UnsignedIntType for DepthFormat DepthTexture.' );
@@ -24808,12 +24808,12 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 				if ( texture.format === DepthStencilFormat && glInternalFormat === _gl.DEPTH_COMPONENT ) {
 
 					// Depth stencil textures need the DEPTH_STENCIL internal format
-					// (https://www.khronos.org/registry/webgl/extensions/WEBGL_depth_texture/)
+					// (http<LOCAL_PATH>)
 					glInternalFormat = _gl.DEPTH_STENCIL;
 
 					// The error INVALID_OPERATION is generated by texImage2D if format and internalformat are
 					// DEPTH_STENCIL and type is not UNSIGNED_INT_24_8_WEBGL.
-					// (https://www.khronos.org/registry/webgl/extensions/WEBGL_depth_texture/)
+					// (http<LOCAL_PATH>)
 					if ( texture.type !== UnsignedInt248Type ) {
 
 						console.warn( 'THREE.WebGLRenderer: Use UnsignedInt248Type for DepthStencilFormat DepthTexture.' );
@@ -27178,7 +27178,7 @@ class WebXRManager extends EventDispatcher {
 		 * Assumes 2 cameras that are parallel and share an X-axis, and that
 		 * the cameras' projection and world matrices have already been set.
 		 * And that near and far planes are identical for both cameras.
-		 * Visualization of this technique: https://computergraphics.stackexchange.com/a/4765
+		 * Visualization of this technique: http<LOCAL_PATH>
 		 */
 		function setProjectionFromUnion( camera, cameraL, cameraR ) {
 
@@ -30331,7 +30331,7 @@ class WebGLRenderer {
 
 				}
 
-				// consider moving isOrthographic to UniformLib and WebGLMaterials, see https://github.com/mrdoob/three.js/pull/26467#issuecomment-1645185067
+				// consider moving isOrthographic to UniformLib and WebGLMaterials, see http<LOCAL_PATH>
 
 				if ( material.isMeshPhongMaterial ||
 					material.isMeshToonMaterial ||
@@ -30410,7 +30410,7 @@ class WebGLRenderer {
 
 			}
 
-			// https://github.com/mrdoob/three.js/pull/24467#issuecomment-1209031512
+			// http<LOCAL_PATH>
 
 			if ( material.isMeshGouraudMaterial && material.envMap !== null ) {
 
@@ -30981,14 +30981,14 @@ class WebGLRenderer {
 
 	get useLegacyLights() { // @deprecated, r155
 
-		console.warn( 'THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733.' );
+		console.warn( 'THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: http<LOCAL_PATH>' );
 		return this._useLegacyLights;
 
 	}
 
 	set useLegacyLights( value ) { // @deprecated, r155
 
-		console.warn( 'THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733.' );
+		console.warn( 'THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: http<LOCAL_PATH>' );
 		this._useLegacyLights = value;
 
 	}
@@ -34761,7 +34761,7 @@ class Curve {
 
 	computeFrenetFrames( segments, closed ) {
 
-		// see http://www.cs.indiana.edu/pub/techreports/TR425.pdf
+		// see htt<LOCAL_PATH>
 
 		const normal = new Vector3();
 
@@ -35083,7 +35083,7 @@ class ArcCurve extends EllipseCurve {
 /**
  * Centripetal CatmullRom Curve - which is useful for avoiding
  * cusps and self-intersections in non-uniform catmull rom curves.
- * http://www.cemyuksel.com/research/catmullrom_param/catmullrom.pdf
+ * htt<LOCAL_PATH>
  *
  * curve.type accepts centripetal(default), chordal and catmullrom
  * curve.tension is used for catmullrom which defaults to 0.5
@@ -35092,8 +35092,8 @@ class ArcCurve extends EllipseCurve {
 
 /*
 Based on an optimized c++ solution in
- - http://stackoverflow.com/questions/9489736/catmull-rom-curve-with-no-cusps-and-no-self-intersections/
- - http://ideone.com/NoEbVM
+ - htt<LOCAL_PATH>
+ - htt<LOCAL_PATH>
 
 This CubicPoly class could be used for reusing some variables and calculations,
 but for three.js curve use, it could be possible inlined and flatten into a single function call
@@ -35333,7 +35333,7 @@ class CatmullRomCurve3 extends Curve {
 
 /**
  * Bezier Curves formulas obtained from
- * https://en.wikipedia.org/wiki/B%C3%A9zier_curve
+ * http<LOCAL_PATH>
  */
 
 function CatmullRom( t, p0, p1, p2, p3 ) {
@@ -37642,7 +37642,7 @@ class Shape extends Path {
 }
 
 /**
- * Port from https://github.com/mapbox/earcut (v2.2.4)
+ * Port from http<LOCAL_PATH> (v2.2.4)
  */
 
 const Earcut = {
@@ -38120,7 +38120,7 @@ function indexCurve( start, minX, minY, invSize ) {
 }
 
 // Simon Tatham's linked list merge sort algorithm
-// http://www.chiark.greenend.org.uk/~sgtatham/algorithms/listsort.html
+// htt<LOCAL_PATH>
 function sortLinked( list ) {
 
 	let i, p, q, e, tail, numMerges, pSize, qSize,
@@ -38705,7 +38705,7 @@ class ExtrudeGeometry extends BufferGeometry {
 				let v_trans_x, v_trans_y, shrink_by; // resulting translation vector for inPt
 
 				// good reading for geometry algorithms (here: line-line intersection)
-				// http://geomalgorithms.com/a05-_intersect-1.html
+				// htt<LOCAL_PATH>
 
 				const v_prev_x = inPt.x - inPrev.x,
 					v_prev_y = inPt.y - inPrev.y;
@@ -41731,7 +41731,7 @@ const AnimationUtils = {
  *
  * References:
  *
- * 		http://www.oodesign.com/template-method-pattern.html
+ * 		htt<LOCAL_PATH>
  *
  */
 
@@ -41767,7 +41767,7 @@ class Interpolant {
 
 				linear_scan: {
 
-					//- See http://jsperf.com/comparison-to-undefined/3
+					//- See htt<LOCAL_PATH>
 					//- slower code:
 					//-
 					//- 				if ( t >= t1 || t1 === undefined ) {
@@ -42838,7 +42838,7 @@ class AnimationClip {
 
 		const animationToMorphTargets = {};
 
-		// tested with https://regex101.com/ on trick sequences
+		// tested with http<LOCAL_PATH> on trick sequences
 		// such flamingo_flyA_003, flamingo_run1_003, crdeath0059
 		const pattern = /^([\w-]*?)([\d]+)$/;
 
@@ -43503,7 +43503,7 @@ class FileLoader extends Loader {
 				if ( response.status === 200 || response.status === 0 ) {
 
 					// Some browsers return HTTP Status 0 when using non-http protocol
-					// e.g. 'file://' or 'data://'. Handle as success.
+					// e.g. 'fil<LOCAL_PATH>' or 'dat<LOCAL_PATH>'. Handle as success.
 
 					if ( response.status === 0 ) {
 
@@ -43523,7 +43523,7 @@ class FileLoader extends Loader {
 					const reader = response.body.getReader();
 
 					// Nginx needs X-File-Size check
-					// https://serverfault.com/questions/482875/why-does-nginx-remove-content-length-header-for-chunked-content
+					// http<LOCAL_PATH>
 					const contentLength = response.headers.get( 'Content-Length' ) || response.headers.get( 'X-File-Size' );
 					const total = contentLength ? parseInt( contentLength ) : 0;
 					const lengthComputable = total !== 0;
@@ -44772,10 +44772,10 @@ class RectAreaLight extends Light {
 
 /**
  * Primary reference:
- *   https://graphics.stanford.edu/papers/envmap/envmap.pdf
+ *   http<LOCAL_PATH>
  *
  * Secondary reference:
- *   https://www.ppsloan.org/publications/StupidSH36.pdf
+ *   http<LOCAL_PATH>
  */
 
 // 3-band SH defined by 9 coefficients
@@ -44851,7 +44851,7 @@ class SphericalHarmonics3 {
 
 	// get the irradiance (radiance convolved with cosine lobe) in the direction of the normal
 	// target is a Vector3
-	// https://graphics.stanford.edu/papers/envmap/envmap.pdf
+	// http<LOCAL_PATH>
 	getIrradianceAt( normal, target ) {
 
 		// normal is assumed to be unit length
@@ -45453,7 +45453,7 @@ class LoaderUtils {
 
 		}
 
-		// Absolute URL http://,https://,//
+		// Absolute URL htt<LOCAL_PATH>,http<LOCAL_PATH>,//
 		if ( /^(https?:)?\/\//i.test( url ) ) return url;
 
 		// Data URI
@@ -47048,7 +47048,7 @@ class StereoCamera {
 			cache.eyeSep = this.eyeSep;
 
 			// Off-axis stereoscopic effect based on
-			// http://paulbourke.net/stereographics/stereorender/
+			// htt<LOCAL_PATH>
 
 			_projectionMatrix.copy( camera.projectionMatrix );
 			const eyeSepHalf = cache.eyeSep / 2;
@@ -51062,7 +51062,7 @@ function intersectObject( object, raycaster, intersects, recursive ) {
 }
 
 /**
- * Ref: https://en.wikipedia.org/wiki/Spherical_coordinate_system
+ * Ref: http<LOCAL_PATH>
  *
  * The polar angle (phi) is measured from the positive y-axis. The positive y-axis is up.
  * The azimuthal angle (theta) is measured from the positive z-axis.
@@ -51146,7 +51146,7 @@ class Spherical {
 }
 
 /**
- * Ref: https://en.wikipedia.org/wiki/Cylindrical_coordinate_system
+ * Ref: http<LOCAL_PATH>
  */
 
 class Cylindrical {
@@ -52111,7 +52111,7 @@ const _camera = /*@__PURE__*/ new Camera();
  *	- shows frustum, line of sight and up of the camera
  *	- suitable for fast updates
  * 	- based on frustum visualization in lightgl.js shadowmap example
- *		https://github.com/evanw/lightgl.js/blob/master/tests/shadowmap.html
+ *		http<LOCAL_PATH>
  */
 
 class CameraHelper extends LineSegments {

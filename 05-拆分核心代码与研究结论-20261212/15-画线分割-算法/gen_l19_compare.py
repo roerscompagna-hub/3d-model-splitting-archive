@@ -14,7 +14,7 @@ vp, vc = J("l19_verify_cut.json"), J("l19_verify_curved.json")
 cp, cc = J("l19_pipeline_slanted.json"), J("l19_pipeline_curved.json")
 sm = J("l19_seam_report.json")
 
-FP = r"C:\Windows\Fonts\msyh.ttc"
+FP = r"<LOCAL_PATH>"
 f_t = ImageFont.truetype(FP, 36)
 f_h = ImageFont.truetype(FP, 24)
 f_n = ImageFont.truetype(FP, 19)

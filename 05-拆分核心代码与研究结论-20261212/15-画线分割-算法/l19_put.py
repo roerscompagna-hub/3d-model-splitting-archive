@@ -6,7 +6,7 @@ import os
 import ssl
 import urllib.request
 
-ROOT = r"<LOCAL_PATH>\15-新模型画线分割链路"
+ROOT = r"<LOCAL_PATH>"
 
 TICKETS = [
     {
@@ -18,7 +18,7 @@ TICKETS = [
         "confirm_key": "66557b875af87e7800065fe3e9c8dc85",
         "task_id": "drivetask2_79887a376e9542bd9f9930867001a03d",
         "headers": {
-            "Authorization": "<COS_AUTH_STAMP>&q-url-param-list=",
+            "Authorization": "<COS_AUTH_STAMP>",
             "Cache-Control": "max-age=31104000",
             "Content-Type": "text/markdown",
             "x-cos-acl": "default",
@@ -36,7 +36,7 @@ TICKETS = [
         "confirm_key": "d95efef6c802c5f900065fe3e9d9d1d0",
         "task_id": "drivetask2_735a00be81304805843644adf6652193",
         "headers": {
-            "Authorization": "<COS_AUTH_STAMP>&q-url-param-list=",
+            "Authorization": "<COS_AUTH_STAMP>",
             "Cache-Control": "max-age=31104000",
             "Content-Type": "image/png",
             "x-cos-acl": "default",
@@ -54,7 +54,7 @@ TICKETS = [
         "confirm_key": "2f85bca6bc4de17100065fe3e9e4e73f",
         "task_id": "drivetask2_e4b74349b9bc4c889f2d7fba5a33c41c",
         "headers": {
-            "Authorization": "<COS_AUTH_STAMP>&q-url-param-list=",
+            "Authorization": "<COS_AUTH_STAMP>",
             "Cache-Control": "max-age=31104000",
             "Content-Type": "image/png",
             "x-cos-acl": "default",
@@ -72,7 +72,7 @@ TICKETS = [
         "confirm_key": "e95a5f766d6147e800065fe3e9f0f74c",
         "task_id": "drivetask2_b62b5a11373f473c932d64a4aa909154",
         "headers": {
-            "Authorization": "<COS_AUTH_STAMP>&q-url-param-list=",
+            "Authorization": "<COS_AUTH_STAMP>",
             "Cache-Control": "max-age=31104000",
             "Content-Type": "application/zip",
             "x-cos-acl": "default",
@@ -92,7 +92,7 @@ for t in TICKETS:
     assert len(data) == t["size"], f"size mismatch {t['remote']}: {len(data)} vs {t['size']}"
     h = dict(t["headers"])
     h["Content-Length"] = str(len(data))
-    url = "https://" + t["domain"] + t["path"]
+    url = "http<LOCAL_PATH>" + t["domain"] + t["path"]
     req = urllib.request.Request(url, data=data, headers=h, method="PUT")
     try:
         with urllib.request.urlopen(req, timeout=300, context=ctx) as resp:

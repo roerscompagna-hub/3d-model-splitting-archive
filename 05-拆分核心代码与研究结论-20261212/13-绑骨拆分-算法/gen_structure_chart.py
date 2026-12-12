@@ -15,7 +15,7 @@ W, H = 1500, 1560
 img = Image.new("RGB", (W, H), (20, 23, 32))
 d = ImageDraw.Draw(img)
 F = lambda sz, bold=False: ImageFont.truetype(
-    r"C:\Windows\Fonts\msyhbd.ttc" if bold else r"C:\Windows\Fonts\msyh.ttc", sz)
+    r"<LOCAL_PATH>" if bold else r"<LOCAL_PATH>", sz)
 f_t, f_h, f_n, f_s = F(34, True), F(23, True), F(19), F(16)
 COL = dict(text=(232, 236, 245), dim=(150, 160, 180), line=(58, 64, 80),
            good=(64, 196, 132), fair=(232, 186, 72), bad=(232, 84, 78),

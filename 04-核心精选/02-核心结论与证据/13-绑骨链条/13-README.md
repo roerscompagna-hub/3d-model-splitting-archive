@@ -77,7 +77,7 @@ STL 格式只有三角形坐标和法线，**不可能带骨骼权重**，所以
 ## 复跑
 
 ```bash
-cd "<LOCAL_PATH>\13-绑骨拆分-23件刚性蒙皮"
+cd "<LOCAL_PATH>"
 python split_and_rig.py          # 源 STL -> 23 STL + rigged GLB + manifest
 python verify_rig.py             # 独立校验 GLB
 python gen_viewer.py             # 查看器 + 纸面总览
@@ -131,7 +131,7 @@ node --check _check.mjs
 | `build_blend.py` / `bevel_round.py` / `bevel_sweep.py` / `optimize_rounding.py` / `gen_viewer_lod.py` | 可复跑全链 |
 | `*_report.json` / `boundary_metrics.json` / `bevel_sweep.json` / `round_report.json` | 全部实测数字 |
 
-复跑（本机 Blender 在 `<LOCAL_PATH>\Edge Download\blender.exe`）：
+复跑（本机 Blender 在 `<LOCAL_PATH> Download\blender.exe`）：
 ```bash
 "/d/软件/Edge Download/blender.exe" --background --factory-startup --python build_blend.py
 "/d/软件/Edge Download/blender.exe" --background --factory-startup --python bevel_round.py
@@ -181,8 +181,8 @@ Hausdorff 0.199 mm，是现成的「尖锐折线变平滑线段」链路；
   用 SOLID 而非 Material Preview，是为了 174 万面打开时不触发 Eevee 着色器编译卡顿。
 - `showcase_view.png`：从这份新工程直接 Eevee 渲染的 1280×960 视图，用于确认
   23 件分色材质、相机、灯光在新工程里都完整可用（非旧图搬运）。
-- 本机 Blender：`<LOCAL_PATH>\Edge Download\blender.exe`，4.4.3 便携版。
-  命令行打开：`"<LOCAL_PATH>\Edge Download\blender.exe" "…\parts_showcase.blend"`。
+- 本机 Blender：`<LOCAL_PATH> Download\blender.exe`，4.4.3 便携版。
+  命令行打开：`"<LOCAL_PATH> Download\blender.exe" "…\parts_showcase.blend"`。
 - **如实留痕**：工程相机取景偏紧，`showcase_view.png` 上下有轻微裁切（顶部竖直光柱、
   底部脚尖）；主体与 23 件分色完整。3D 视口本身是自由透视且已框全，
   按 `Home` 可重新框选全部对象；若要相机渲染也完整，把相机沿视线后退约 1.3 倍即可。
@@ -371,10 +371,10 @@ Hausdorff 0.199 mm，是现成的「尖锐折线变平滑线段」链路；
 - **修掉旧 `parts_showcase.blend` 相机上下裁切的已知缺陷**：正交相机按可见主体 bbox 对角
   `diag=1.27843` 重设 `ortho_scale=diag×1.55=1.98157`，1280×960 纵向可见 1.48617 > diag，
   留 16% 余量。`v7_showcase_view.png` 是从这份新工程直接 Eevee 渲染的确认图。
-- 打开命令：`"<LOCAL_PATH>\Edge Download\blender.exe" "<LOCAL_PATH>\13-绑骨拆分-23件刚性蒙皮\parts_v7_showcase.blend"`。
+- 打开命令：`"<LOCAL_PATH> Download\blender.exe" "<LOCAL_PATH>"`。
   本轮**只生成工程与渲染图，未启动 Blender 图形界面**；说一声「打开」我再拉起窗口。
 
-`<LOCAL_PATH>\资产库同步候选清单-2026-11-09-待确认.md`：只读回读 tdrive 确认
+`<LOCAL_PATH>`：只读回读 tdrive 确认
 **资产库里没有 13 目录，L10~L16 整条链从未入库**；A 组 10 份文档（≈113.5 KB）、
 B 组 4 份证据（≈2.84 MB）、C 组默认不传（81 MB 工程/STL/GLB/渲染原图/脚本/外部素材）。
 `README.md` 建议改名 `13-README-主推说明.md`；资产库已有 `00-产物库索引.md` 属
@@ -394,7 +394,7 @@ B 组 4 份证据（≈2.84 MB）、C 组默认不传（81 MB 工程/STL/GLB/渲
   `l17_verify_result.json` → `all_ok: true`。
 - **零覆盖、零改名已有文件、零删除**；`00-产物库索引.md` 旧版未动（另走单独流程），
   C 组大体过程制品按长期规则不传。
-- 详见 `<LOCAL_PATH>\资产库同步回执-2026-11-09.md`。
+- 详见 `<LOCAL_PATH>`。
   与清单的两处差异（README / 11-09 日志按实际当前字节上传、B 组未传
   `v7_showcase_view.png`）已在回执第 3 节如实留痕。
 

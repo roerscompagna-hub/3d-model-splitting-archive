@@ -8,7 +8,7 @@ import numpy as np
 import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = (r"<LOCAL_PATH>\微信\xwechat_files\<WXID>"
+SRC = (r"<LOCAL_PATH><WXID>"
        r"\msg\file\2026-11\SB_wBdvJktSEH-aT6fYHD(1).stl")
 Z0, K, W = 64.0, 7.0, 31.0
 surf_z = lambda x, y: Z0 + K * (x / W) ** 2

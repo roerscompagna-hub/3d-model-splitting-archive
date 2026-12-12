@@ -15,7 +15,7 @@ import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HTML = os.path.join(HERE, "seam_draw_new.html")
-EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+EDGE = r"<LOCAL_PATH> Files (x86)\Microsoft\Edge\Application\msedge.exe"
 PROFILE = os.path.join(HERE, "_edge_profile_l19")
 
 uri = pathlib.Path(HTML).as_uri() + "?selftest=1"

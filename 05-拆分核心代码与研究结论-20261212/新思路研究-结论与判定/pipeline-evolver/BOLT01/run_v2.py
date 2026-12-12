@@ -7,10 +7,10 @@ import sys
 import time
 import traceback
 
-PROTO = r'D:/workbd/2026-10-25-15-27-35/proto'
-SKILL = r'<LOCAL_PATH>/.workbuddy/skills/pipeline-evolver'
-GLB = r'D:/workbd/step_probe/BOLT01_colored.glb'
-BASE = r'<LOCAL_PATH>/新思路研究skill/pipeline-evolver/BOLT01'
+PROTO = r'<LOCAL_PATH>'
+SKILL = r'<LOCAL_PATH>'
+GLB = r'<LOCAL_PATH>'
+BASE = r'<LOCAL_PATH>'
 OUT = os.path.join(BASE, 'run_v2')
 sys.path.insert(0, PROTO)
 

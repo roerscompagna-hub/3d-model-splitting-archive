@@ -16,7 +16,7 @@ import numpy as np
 from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__)) or os.getcwd()
-SRC = (r"<LOCAL_PATH>\微信\xwechat_files\<WXID>"
+SRC = (r"<LOCAL_PATH><WXID>"
        r"\msg\file\2026-11\SB_wBdvJktSEH-aT6fYHD(1).stl")
 CUTTER = os.environ.get("L19_CUTTER_STL",
                         os.path.join(HERE, "L19_curved_cutter_v2.stl"))

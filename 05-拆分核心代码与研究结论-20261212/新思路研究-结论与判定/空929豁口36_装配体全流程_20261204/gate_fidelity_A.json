@@ -40,7 +40,7 @@
     "volume_drift": 0.0,
     "sample_overlap": 1.0,
     "surface_signature_l1": 0.0,
-    "input": "D:\\workbuddy产物\\新思路研究skill\\空929豁口36_装配体全流程_20261204\\clean.stl",
-    "output": "D:\\workbuddy产物\\新思路研究skill\\空929豁口36_装配体全流程_20261204\\fidelity\\A\\assembly.glb"
+    "input": "<LOCAL_PATH>",
+    "output": "<LOCAL_PATH>"
   }
 }

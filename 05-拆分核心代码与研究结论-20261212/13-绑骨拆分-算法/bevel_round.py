@@ -8,7 +8,7 @@ import math
 import json
 import time
 
-BASE = r"<LOCAL_PATH>\13-绑骨拆分-23件刚性蒙皮"
+BASE = r"<LOCAL_PATH>"
 T0 = time.time()
 bpy.ops.wm.open_mainfile(filepath=os.path.join(BASE, "parts_rigged.blend"))
 scene = bpy.context.scene

@@ -15,7 +15,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BLENDER = r"<LOCAL_PATH>\Edge Download\blender.exe"
+BLENDER = r"<LOCAL_PATH> Download\blender.exe"
 CUTTER = os.path.join(HERE, "L19_cutter_from_seam.stl")
 
 

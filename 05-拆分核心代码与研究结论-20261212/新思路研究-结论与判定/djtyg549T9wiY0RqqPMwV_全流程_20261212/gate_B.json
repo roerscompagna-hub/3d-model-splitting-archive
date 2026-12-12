@@ -40,7 +40,7 @@
     "volume_drift": 0.0,
     "sample_overlap": 1.0,
     "surface_signature_l1": 0.0,
-    "input": "D:\\workbuddy产物\\1-分件建模与模型\\新思路研究skill\\djtyg549T9wiY0RqqPMwV_全流程_20261212\\clean.stl",
-    "output": "D:\\workbuddy产物\\1-分件建模与模型\\新思路研究skill\\djtyg549T9wiY0RqqPMwV_全流程_20261212\\fidelity\\B\\assembly.glb"
+    "input": "<LOCAL_PATH>",
+    "output": "<LOCAL_PATH>"
   }
 }

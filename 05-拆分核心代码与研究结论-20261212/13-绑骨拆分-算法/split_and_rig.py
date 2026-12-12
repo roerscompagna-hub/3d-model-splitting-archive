@@ -32,8 +32,8 @@ from scipy import sparse
 from scipy.sparse.csgraph import connected_components, minimum_spanning_tree
 from scipy.spatial import cKDTree
 
-SRC = r"<LOCAL_PATH>\微信\xwechat_files\<WXID>\msg\file\2026-11\68biUwAYt3dUaMQWz6HF4(1).stl"
-OUT = r"<LOCAL_PATH>\13-绑骨拆分-23件刚性蒙皮"
+SRC = r"<LOCAL_PATH><WXID>\msg\file\2026-11\68biUwAYt3dUaMQWz6HF4(1).stl"
+OUT = r"<LOCAL_PATH>"
 PREVIEW_FACES_PER_PART = 15000
 PREVIEW_WINDOWS = 40
 

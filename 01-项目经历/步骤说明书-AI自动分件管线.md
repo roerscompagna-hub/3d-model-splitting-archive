@@ -160,7 +160,7 @@
 ---
 
 ## 附：环境事实（避免重踩坑）
-- python：`<LOCAL_PATH>\.workbuddy\binaries\python\versions\3.13.12`
+- python：`<LOCAL_PATH>`
 - `merge_vertices(merge_tex=True, merge_norm=True)` 才能焊合 UV 缝变 watertight
 - `slice_mesh_plane(..., cap=True)` 需 `python -m pip install shapely`
 - pyembree / fast-simplification 在本环境编译失败 → 真实光线遮挡用纯 numpy 代理兜底

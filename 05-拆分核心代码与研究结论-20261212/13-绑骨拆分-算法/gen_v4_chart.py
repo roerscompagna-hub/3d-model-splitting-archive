@@ -46,10 +46,10 @@ BAD = (238, 108, 108)
 ACC = (128, 178, 255)
 im = Image.new('RGB', (W, H), BG)
 d = ImageDraw.Draw(im)
-f_t = ImageFont.truetype(r'C:\Windows\Fonts\msyhbd.ttc', 40)
-f_h = ImageFont.truetype(r'C:\Windows\Fonts\msyhbd.ttc', 26)
-f_n = ImageFont.truetype(r'C:\Windows\Fonts\msyh.ttc', 20)
-f_s = ImageFont.truetype(r'C:\Windows\Fonts\msyh.ttc', 17)
+f_t = ImageFont.truetype(r'<LOCAL_PATH>', 40)
+f_h = ImageFont.truetype(r'<LOCAL_PATH>', 26)
+f_n = ImageFont.truetype(r'<LOCAL_PATH>', 20)
+f_s = ImageFont.truetype(r'<LOCAL_PATH>', 17)
 
 
 def card(x, y, w, h, title):

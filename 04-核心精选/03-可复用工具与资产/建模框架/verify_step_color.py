@@ -1,7 +1,7 @@
 """回读验证彩色 STEP（命令行工具）。
 
 跑法：
-    D:/Mangshe/python.exe colorparts/verify_step_color.py colorparts/out/MK02/MK02_colored.step
+    <LOCAL_PATH> colorparts/verify_step_color.py colorparts/out/MK02/MK02_colored.step
 
 为什么不能数字符串（2026-10-28 踩坑）：
   早期用 txt.count('STYLED_ITEM')//2 判定带色零件数，MK-02 报 20/37，看着像失败。

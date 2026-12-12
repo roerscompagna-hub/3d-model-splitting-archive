@@ -24,7 +24,7 @@ HOST = "127.0.0.1"
 def ours_is_up():
     """我们的服务在线：/api/graph 返回 200（这是本工作台独有的端点）。"""
     try:
-        with urllib.request.urlopen(f"http://{HOST}:{PORT}/api/graph", timeout=2) as r:
+        with urllib.request.urlopen(f"htt<LOCAL_PATH>}:{PORT}/api/graph", timeout=2) as r:
             return r.status == 200
     except Exception:
         return False

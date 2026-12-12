@@ -7,7 +7,7 @@
   3) 任务：输入一句话 → 规划 → 分工执行 → 代码验收 → 不合格带诊断回退
   4) 全程落盘：runs/<id>.json + trace.jsonl，随时可回放
 
-启动： python server.py            （默认 http://127.0.0.1:8765，本机模式）
+启动： python server.py            （默认 htt<LOCAL_PATH>
        python server.py 9000       （指定端口）
 上线： 设置 WORKBENCH_TOKEN（≥16 字符）后再启动，详见 security.py 顶部说明
 
@@ -19,7 +19,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, quote
 
-import exporters  # 结果多格式导出（产物落 <LOCAL_PATH>/workbench）
+import exporters  # 结果多格式导出（产物落 <LOCAL_PATH>
 import security   # 安全与隐私层
 
 HERE = Path(__file__).resolve().parent
@@ -44,10 +44,10 @@ DEFAULT_CONFIG = {
         {"id": "mock-deep", "name": "演示模型 B（慢）", "provider": "mock",
          "base_url": "", "model": "mock-b", "api_key": "", "note": "无需网络，规则模拟"},
         {"id": "deepseek", "name": "DeepSeek", "provider": "openai",
-         "base_url": "https://api.deepseek.com/v1", "model": "deepseek-chat",
+         "base_url": "http<LOCAL_PATH>", "model": "deepseek-chat",
          "api_key": "", "note": "填 key 后即可真调"},
         {"id": "ollama", "name": "本地 Ollama", "provider": "ollama",
-         "base_url": "http://127.0.0.1:11434", "model": "qwen2.5:7b",
+         "base_url": "htt<LOCAL_PATH>", "model": "qwen2.5:7b",
          "api_key": "", "note": "本机有 ollama 就能用"},
     ],
     "agents": [
@@ -845,7 +845,7 @@ def tool_python(code="", timeout=25):
 
 
 def tool_http(url="", method="GET", body="", timeout=15):
-    if not str(url).startswith(("http://", "https://")):
+    if not str(url).startswith(("htt<LOCAL_PATH>", "http<LOCAL_PATH>")):
         return {"kind": "http", "pass": False, "error": "url 必须是 http(s)://"}
     try:
         req = urllib.request.Request(str(url),
@@ -1019,7 +1019,7 @@ def call_model(model, messages, timeout=90, json_mode=False):
         fb["model"] = "demo-fallback"
         return mock_reply(fb, messages)
     if prov == "ollama":
-        url = model.get("base_url", "http://127.0.0.1:11434").rstrip("/") + "/api/chat"
+        url = model.get("base_url", "htt<LOCAL_PATH>").rstrip("/") + "/api/chat"
         security.assert_outbound_url(url, "ollama")
         body = {"model": model.get("model", "qwen2.5:7b"), "messages": messages, "stream": False,
                 "options": {"temperature": _model_num(model, "_temperature", 0.3, 0.0, 2.0),
@@ -1031,7 +1031,7 @@ def call_model(model, messages, timeout=90, json_mode=False):
         with _HTTP.open(req, timeout=timeout) as r:
             return _extract_tool_args(json.loads(_read_limited(r).decode())["message"])
     # OpenAI 兼容（DeepSeek / OpenAI / 任意兼容端点）
-    url = model.get("base_url", "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
+    url = model.get("base_url", "http<LOCAL_PATH>").rstrip("/") + "/chat/completions"
     security.assert_outbound_url(url, "openai")
     body = {"model": model.get("model", "gpt-4o-mini"), "messages": messages,
             "temperature": _model_num(model, "_temperature", 0.2, 0.0, 2.0),
@@ -1056,7 +1056,7 @@ def test_model_connection(model):
         if not ollama_online():
             return {"ok": False, "code": "ollama_offline",
                     "message": "本地 Ollama 没启动：127.0.0.1:11434 无响应。请先安装并运行 ollama serve，再点测试。"}
-        url = (model.get("base_url") or "http://127.0.0.1:11434").rstrip("/") + "/api/tags"
+        url = (model.get("base_url") or "htt<LOCAL_PATH>").rstrip("/") + "/api/tags"
         security.assert_outbound_url(url, "ollama")
         try:
             with _HTTP.open(urllib.request.Request(url), timeout=6) as r:
@@ -1071,7 +1071,7 @@ def test_model_connection(model):
     if not key:
         return {"ok": False, "code": "no_key",
                 "message": "这个节点还没填 API Key，运行时只会回退演示模型。粘贴 Key 并点「保存并接入」后再测试。"}
-    url = (model.get("base_url") or "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
+    url = (model.get("base_url") or "http<LOCAL_PATH>").rstrip("/") + "/chat/completions"
     security.assert_outbound_url(url, "openai")
     body = {"model": model.get("model") or "gpt-4o-mini",
             "messages": [{"role": "user", "content": "ping"}],
@@ -1093,7 +1093,7 @@ def test_model_connection(model):
             400: "请求被拒（400）：接口地址或模型名不对，检查是否漏写 /v1、模型 ID 是否拼写正确。",
             401: "Key 无效或已失效（401）：换一个有效 Key，或在弹层点「清除该节点 Key」重新粘贴。",
             403: "无权限（403）：账户没有该模型/接口的访问权限，或 Key 被禁用。",
-            404: "找不到接口（404）：接口地址通常用 https://api.deepseek.com/v1，路径不要多写 /chat/completions。",
+            404: "找不到接口（404）：接口地址通常用 http<LOCAL_PATH> /chat/completions。",
             429: "被限流或余额不足（429）：稍后再试，或检查账户额度。",
             500: "服务端错误（500/502/503）：模型服务暂时不可用，稍后重试。",
         }
@@ -1819,11 +1819,11 @@ SOLVE_SYS = """你是通用问题求解规划器。把用户的任意问题拆�
 每个 step 形如：
 {"type":"agent","title":"分析","sys":"...","prompt":"..."}
 {"type":"tool","title":"执行","tool":"python","args":{"code":"print(1+1)"}}
-{"type":"tool","title":"取资料","tool":"http","args":{"url":"https://..."}}
+{"type":"tool","title":"取资料","tool":"http","args":{"url":"http<LOCAL_PATH>"}}
 {"type":"tool","title":"写文件","tool":"file_write","args":{"name":"a.txt","content":"..."}}
 {"type":"tool","title":"问模型","tool":"llm","args":{"prompt":"..."}}
 可用工具：python / http / file_read / file_write / llm / asset_list / asset_profile / mesh_qc / slice_two / split_n / render_preview。
-要求：至少有一个 tool 步骤真正产出结果；python 步骤用 print 输出答案，生成文件时把路径打印成 OUT:/out/xxx；steps 最多 6 个。
+要求：至少有一个 tool 步骤真正产出结果；python 步骤用 print 输出答案，生成文件时把路径打印成 OU<LOCAL_PATH> 最多 6 个。
 只输出 JSON，不要解释。"""
 
 ANALYST_SYS = ("你是通用问题分析师。先想清楚目标、可用信息和最省事的可执行路径，"
@@ -3059,7 +3059,7 @@ def ollama_online():
         return _OLLAMA_CACHE["ok"]
     ok = False
     try:
-        req = urllib.request.Request("http://127.0.0.1:11434/api/tags",
+        req = urllib.request.Request("htt<LOCAL_PATH>",
                                      headers={"Accept": "application/json"})
         with urllib.request.urlopen(req, timeout=0.4) as r:
             ok = (r.status == 200)
@@ -3615,7 +3615,7 @@ def main():
                       flush=True)
                 sys.exit(1)
             time.sleep(0.5)
-    print("工作台已启动: http://%s:%d" % (security.S.bind, PORT), flush=True)
+    print("工作台已启动: htt<LOCAL_PATH>" % (security.S.bind, PORT), flush=True)
     for line in status_lines:
         print("  [安全] " + line, flush=True)
     if cleaned:

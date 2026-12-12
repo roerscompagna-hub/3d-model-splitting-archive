@@ -2,7 +2,7 @@
 
 - 日期：2026-12-02 17:50
 - 状态：✅ 完成
-- 产物：`<LOCAL_PATH>\.workbuddy\skills\fdm-print-decision-research\SKILL.md`
+- 产物：`<LOCAL_PATH>`
 
 ## 本阶段做了什么
 
@@ -18,7 +18,7 @@
 
 ## 核查结论（支撑设计决定）
 
-- 本地工作台 `http://127.0.0.1:8765/` 在线，`/taskbox` 返回 200，可直接复用其 HTTP API 做迭代引擎。
+- 本地工作台 `htt<LOCAL_PATH>` 在线，`/taskbox` 返回 200，可直接复用其 HTTP API 做迭代引擎。
 - `taskbox-workbench` 的 `loop.py` 纯脚本内核也可用，支持 `eq/ne/gte/lte/contains/tolerance` 六种断言——**弱于研究需求**，所以扩展断言（evidence 存在、process=FDM、supersedes 非空、经济量三件套）另写 `verdict.py`，不改造原内核。
 
 ## 下一步

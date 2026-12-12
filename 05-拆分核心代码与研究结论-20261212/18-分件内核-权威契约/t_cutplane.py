@@ -26,8 +26,8 @@ sys.path.insert(0, HERE)
 import split3d_impl as IMP      # noqa: E402
 import split3d_verify as VER   # noqa: E402
 
-SKEL = r"D:/workbd/2026-11-12-15-24-58/plane-cut-prototype/models/nezha.skel.json"
-SRC = r"D:/workbd/2026-11-12-15-24-58/plane-cut-prototype/models/nezha.stl"
+SKEL = r"<LOCAL_PATH>"
+SRC = r"<LOCAL_PATH>"
 OUT = os.path.join(HERE, "runs_cut", "parts")
 
 sk = json.load(open(SKEL, encoding="utf-8"))

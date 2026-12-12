@@ -251,10 +251,10 @@
       "ok": true,
       "got": {
         "core_modules": {
-          "agentcore.loop": "D:\\workbuddy产物\\18-分件Agent内核\\agentcore\\loop.py",
-          "agentcore.planner": "D:\\workbuddy产物\\18-分件Agent内核\\agentcore\\planner.py",
-          "agentcore.world": "D:\\workbuddy产物\\18-分件Agent内核\\agentcore\\world.py",
-          "agentcore.contract": "D:\\workbuddy产物\\18-分件Agent内核\\agentcore\\contract.py"
+          "agentcore.loop": "<LOCAL_PATH>",
+          "agentcore.planner": "<LOCAL_PATH>",
+          "agentcore.world": "<LOCAL_PATH>",
+          "agentcore.contract": "<LOCAL_PATH>"
         },
         "per_pack_agent_modules": []
       },

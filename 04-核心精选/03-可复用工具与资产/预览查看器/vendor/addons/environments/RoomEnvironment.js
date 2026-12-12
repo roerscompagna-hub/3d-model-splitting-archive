@@ -1,5 +1,5 @@
 /**
- * https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/three-components/EnvironmentScene.ts
+ * http<LOCAL_PATH>
  */
 
 import {

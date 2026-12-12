@@ -65,7 +65,7 @@
     "volume_drift": 0.39082,
     "sample_overlap": 0.62679,
     "surface_signature_l1": 0.52437,
-    "input": "D:\\workbd\\step_probe\\BOLT01_colored.glb",
-    "output": "D:\\workbd\\step_probe\\combo_runs\\A\\assembly.glb"
+    "input": "<LOCAL_PATH>",
+    "output": "<LOCAL_PATH>"
   }
 }

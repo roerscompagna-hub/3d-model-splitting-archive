@@ -49,7 +49,7 @@ def write_stl(path, m, name):
 cut = json.load(open(os.path.join(HERE, "l19_cut_report.json"), encoding="utf-8"))
 n = np.array(cut["plane_fit"]["n"], dtype=np.float64)
 c = np.array(cut["plane_fit"]["c"], dtype=np.float64)
-orig = load((r"<LOCAL_PATH>\微信\xwechat_files\<WXID>"
+orig = load((r"<LOCAL_PATH><WXID>"
              r"\msg\file\2026-11\SB_wBdvJktSEH-aT6fYHD(1).stl"))
 orig.apply_scale(100.0)
 TOTAL_VOL = float(orig.volume)

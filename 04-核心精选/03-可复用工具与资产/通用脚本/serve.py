@@ -25,5 +25,5 @@ class Server(_h.ThreadingHTTPServer):
     allow_reuse_address = True
 
 httpd = Server(("127.0.0.1", PORT), Handler)
-print(f"serving {ROOT} at http://127.0.0.1:{PORT}", flush=True)
+print(f"serving {ROOT} at htt<LOCAL_PATH>}", flush=True)
 httpd.serve_forever()

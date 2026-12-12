@@ -24,7 +24,7 @@ WARN = (240, 178, 90)
 ACC = (130, 170, 245)
 GOLD = (240, 198, 96)
 
-F = lambda p, s: ImageFont.truetype(r"C:\Windows\Fonts\\" + p, s)
+F = lambda p, s: ImageFont.truetype(r"<LOCAL_PATH>" + p, s)
 f_b, f_h, f_n, f_s = F("msyhbd.ttc", 38), F("msyhbd.ttc", 25), F("msyh.ttc", 20), F("msyh.ttc", 17)
 f_num, f_mid = F("msyhbd.ttc", 34), F("msyhbd.ttc", 27)
 

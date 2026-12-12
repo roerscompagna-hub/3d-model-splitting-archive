@@ -15,7 +15,7 @@ import trimesh
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-THREE = r"<LOCAL_PATH>\4-研究调研与文献\09-最小证伪实验\vendor\three.module.js"
+THREE = r"<LOCAL_PATH>"
 
 
 def b64(a):
@@ -23,7 +23,7 @@ def b64(a):
 
 
 def font(sz):
-    for p in ("C:/Windows/Fonts/msyh.ttc", "C:/Windows/Fonts/simhei.ttf"):
+    for p in ("<LOCAL_PATH>", "<LOCAL_PATH>"):
         try:
             return ImageFont.truetype(p, sz)
         except Exception:

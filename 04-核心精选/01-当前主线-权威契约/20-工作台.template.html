@@ -513,7 +513,7 @@ $("btnReset").onclick=function(){ stop(); idx=0; paint(); };
 $("speed").onchange=function(){ if(timer){ stop(); play(); } };
 
 /* ---------- 可选：连真内核 ---------- */
-var BASE = "http://127.0.0.1:8765";
+var BASE = "htt<LOCAL_PATH>";
 function setBridge(on,msg){
   $("bridgeBadge").textContent = on?"已连接真内核":"未连接真内核";
   $("bridgeBadge").className = "badge "+(on?"b-on":"b-off");
@@ -546,7 +546,7 @@ $("btnLive").onclick=function(){
 renderScenes();
 load(0);
 
-/* ---------- 只在 ?probe=1 时跑：从 file:// 页面真探测本地桥（验 CORS） ---------- */
+/* ---------- 只在 ?probe=1 时跑：从 fil<LOCAL_PATH> 页面真探测本地桥（验 CORS） ---------- */
 if(/[?&]probe=1/.test(location.search)){
   $("btnProbe").click();
   setTimeout(function(){

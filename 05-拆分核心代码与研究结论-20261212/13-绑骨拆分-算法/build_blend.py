@@ -18,7 +18,7 @@ import math
 import time
 from mathutils import Vector
 
-BASE = r"<LOCAL_PATH>\13-绑骨拆分-23件刚性蒙皮"
+BASE = r"<LOCAL_PATH>"
 MANIFEST = os.path.join(BASE, "manifest.json")
 OUT_BLEND = os.path.join(BASE, "parts_rigged.blend")
 OUT_GLB = os.path.join(BASE, "parts_blender_smooth.glb")

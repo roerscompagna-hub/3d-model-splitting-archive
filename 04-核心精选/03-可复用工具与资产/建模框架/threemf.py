@@ -19,15 +19,15 @@ from xml.sax.saxutils import escape
 import numpy as np
 
 CONTENT_TYPES = '''<?xml version="1.0" encoding="UTF-8"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Types xmlns="htt<LOCAL_PATH>">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>
 </Types>
 '''
 
 RELS = '''<?xml version="1.0" encoding="UTF-8"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>
+<Relationships xmlns="htt<LOCAL_PATH>">
+  <Relationship Target="/3D/3dmodel.model" Id="rel0" Type="htt<LOCAL_PATH>"/>
 </Relationships>
 '''
 
@@ -114,8 +114,8 @@ def write_3mf(parts, path: str, layout: str = 'assembly',
     model = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<model unit="millimeter" xml:lang="zh-CN" '
-        'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
-        'xmlns:m="http://schemas.microsoft.com/3dmanufacturing/material/2015/02">'
+        'xmlns="htt<LOCAL_PATH>" '
+        'xmlns:m="htt<LOCAL_PATH>">'
         '<metadata name="Title">ColorPartsKit</metadata>'
         '<metadata name="Designer">ColorPartsKit / build123d</metadata>'
         '<metadata name="Description">Color-separable parts, one object per color</metadata>'
@@ -134,8 +134,8 @@ def write_3mf(parts, path: str, layout: str = 'assembly',
 def verify_3mf(path: str) -> dict:
     """回读自检：对象数、颜色数、每个 object 的三角面数、是否水密。"""
     import xml.etree.ElementTree as ET
-    NS = {'c': 'http://schemas.microsoft.com/3dmanufacturing/core/2015/02',
-          'm': 'http://schemas.microsoft.com/3dmanufacturing/material/2015/02'}
+    NS = {'c': 'htt<LOCAL_PATH>',
+          'm': 'htt<LOCAL_PATH>'}
     with zipfile.ZipFile(path) as z:
         xml = z.read('3D/3dmodel.model').decode('utf-8')
     root = ET.fromstring(xml)

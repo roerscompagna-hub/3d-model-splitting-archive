@@ -16,8 +16,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LAB = r"<LOCAL_PATH>\1-分件建模与模型\04-分件结构分析\parts_struct\_labels.npz"
-FONT = "C:/Windows/Fonts/msyh.ttc"
+LAB = r"<LOCAL_PATH>"
+FONT = "<LOCAL_PATH>"
 DS = 0.6
 
 

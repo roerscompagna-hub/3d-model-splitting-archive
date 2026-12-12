@@ -15,7 +15,7 @@ from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
-BASE = r"<LOCAL_PATH>\13-绑骨拆分-23件刚性蒙皮"
+BASE = r"<LOCAL_PATH>"
 OUT = os.path.join(BASE, "round_parts")
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time()

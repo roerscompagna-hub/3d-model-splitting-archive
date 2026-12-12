@@ -190,10 +190,10 @@ class GLTFLoader extends Loader {
 		} else if ( this.path !== '' ) {
 
 			// If a base path is set, resources will be relative paths from that plus the relative path of the gltf file
-			// Example  path = 'https://my-cnd-server.com/', url = 'assets/models/model.gltf'
-			// resourcePath = 'https://my-cnd-server.com/assets/models/'
-			// referenced resource 'model.bin' will be loaded from 'https://my-cnd-server.com/assets/models/model.bin'
-			// referenced resource '../textures/texture.png' will be loaded from 'https://my-cnd-server.com/assets/textures/texture.png'
+			// Example  path = 'http<LOCAL_PATH>', url = 'assets/models/model.gltf'
+			// resourcePath = 'http<LOCAL_PATH>'
+			// referenced resource 'model.bin' will be loaded from 'http<LOCAL_PATH>'
+			// referenced resource '../textures/texture.png' will be loaded from 'http<LOCAL_PATH>'
 			const relativeUrl = LoaderUtils.extractUrlBase( url );
 			resourcePath = LoaderUtils.resolveURL( relativeUrl, this.path );
 
@@ -513,7 +513,7 @@ const EXTENSIONS = {
 /**
  * Punctual Lights Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_lights_punctual
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFLightsExtension {
 
@@ -651,7 +651,7 @@ class GLTFLightsExtension {
 /**
  * Unlit Materials Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_unlit
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMaterialsUnlitExtension {
 
@@ -704,7 +704,7 @@ class GLTFMaterialsUnlitExtension {
 /**
  * Materials Emissive Strength Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/blob/5768b3ce0ef32bc39cdf1bef10b948586635ead3/extensions/2.0/Khronos/KHR_materials_emissive_strength/README.md
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMaterialsEmissiveStrengthExtension {
 
@@ -743,7 +743,7 @@ class GLTFMaterialsEmissiveStrengthExtension {
 /**
  * Clearcoat Materials Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_clearcoat
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMaterialsClearcoatExtension {
 
@@ -827,7 +827,7 @@ class GLTFMaterialsClearcoatExtension {
 /**
  * Iridescence Materials Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_iridescence
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMaterialsIridescenceExtension {
 
@@ -915,7 +915,7 @@ class GLTFMaterialsIridescenceExtension {
 /**
  * Sheen Materials Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_sheen
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMaterialsSheenExtension {
 
@@ -990,8 +990,8 @@ class GLTFMaterialsSheenExtension {
 /**
  * Transmission Materials Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_transmission
- * Draft: https://github.com/KhronosGroup/glTF/pull/1698
+ * Specification: http<LOCAL_PATH>
+ * Draft: http<LOCAL_PATH>
  */
 class GLTFMaterialsTransmissionExtension {
 
@@ -1049,7 +1049,7 @@ class GLTFMaterialsTransmissionExtension {
 /**
  * Materials Volume Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_volume
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMaterialsVolumeExtension {
 
@@ -1108,7 +1108,7 @@ class GLTFMaterialsVolumeExtension {
 /**
  * Materials ior Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_ior
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMaterialsIorExtension {
 
@@ -1154,7 +1154,7 @@ class GLTFMaterialsIorExtension {
 /**
  * Materials specular Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_specular
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMaterialsSpecularExtension {
 
@@ -1218,7 +1218,7 @@ class GLTFMaterialsSpecularExtension {
 /**
  * Materials bump Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/EXT_materials_bump
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMaterialsBumpExtension {
 
@@ -1272,7 +1272,7 @@ class GLTFMaterialsBumpExtension {
 /**
  * Materials anisotropy Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_materials_anisotropy
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMaterialsAnisotropyExtension {
 
@@ -1336,7 +1336,7 @@ class GLTFMaterialsAnisotropyExtension {
 /**
  * BasisU Texture Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_texture_basisu
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFTextureBasisUExtension {
 
@@ -1387,7 +1387,7 @@ class GLTFTextureBasisUExtension {
 /**
  * WebP Texture Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_texture_webp
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFTextureWebPExtension {
 
@@ -1472,7 +1472,7 @@ class GLTFTextureWebPExtension {
 /**
  * AVIF Texture Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_texture_avif
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFTextureAVIFExtension {
 
@@ -1555,7 +1555,7 @@ class GLTFTextureAVIFExtension {
 /**
  * meshopt BufferView Compression Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_meshopt_compression
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMeshoptCompression {
 
@@ -1639,7 +1639,7 @@ class GLTFMeshoptCompression {
 /**
  * GPU Instancing Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Vendor/EXT_mesh_gpu_instancing
+ * Specification: http<LOCAL_PATH>
  *
  */
 class GLTFMeshGpuInstancing {
@@ -1868,7 +1868,7 @@ class GLTFBinaryExtension {
 /**
  * DRACO Mesh Compression Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_draco_mesh_compression
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFDracoMeshCompressionExtension {
 
@@ -1951,7 +1951,7 @@ class GLTFDracoMeshCompressionExtension {
 /**
  * Texture Transform Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_texture_transform
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFTextureTransformExtension {
 
@@ -1968,7 +1968,7 @@ class GLTFTextureTransformExtension {
 			&& transform.rotation === undefined
 			&& transform.scale === undefined ) {
 
-			// See https://github.com/mrdoob/three.js/issues/21819.
+			// See http<LOCAL_PATH>
 			return texture;
 
 		}
@@ -2010,7 +2010,7 @@ class GLTFTextureTransformExtension {
 /**
  * Mesh Quantization Extension
  *
- * Specification: https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_mesh_quantization
+ * Specification: http<LOCAL_PATH>
  */
 class GLTFMeshQuantizationExtension {
 
@@ -2027,7 +2027,7 @@ class GLTFMeshQuantizationExtension {
 /*********************************/
 
 // Spline Interpolation
-// Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#appendix-c-spline-interpolation
+// Specification: http<LOCAL_PATH>
 class GLTFCubicSplineInterpolant extends Interpolant {
 
 	constructor( parameterPositions, sampleValues, sampleSize, resultBuffer ) {
@@ -2211,7 +2211,7 @@ const ALPHA_MODES = {
 };
 
 /**
- * Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#default-material
+ * Specification: http<LOCAL_PATH>
  */
 function createDefaultMaterial( cache ) {
 
@@ -2273,7 +2273,7 @@ function assignExtrasToUserData( object, gltfDef ) {
 }
 
 /**
- * Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#morph-targets
+ * Specification: http<LOCAL_PATH>
  *
  * @param {BufferGeometry} geometry
  * @param {Array<GLTF.Target>} targets
@@ -2455,7 +2455,7 @@ function createAttributesKey( attributes ) {
 function getNormalizedComponentScale( constructor ) {
 
 	// Reference:
-	// https://github.com/KhronosGroup/glTF/tree/master/extensions/2.0/Khronos/KHR_mesh_quantization#encoding-quantized-data
+	// http<LOCAL_PATH>
 
 	switch ( constructor ) {
 
@@ -2919,7 +2919,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#buffers-and-buffer-views
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} bufferIndex
 	 * @return {Promise<ArrayBuffer>}
 	 */
@@ -2956,7 +2956,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#buffers-and-buffer-views
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} bufferViewIndex
 	 * @return {Promise<ArrayBuffer>}
 	 */
@@ -2975,7 +2975,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#accessors
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} accessorIndex
 	 * @return {Promise<BufferAttribute|InterleavedBufferAttribute>}
 	 */
@@ -3069,7 +3069,7 @@ class GLTFParser {
 
 			}
 
-			// https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#sparse-accessors
+			// http<LOCAL_PATH>
 			if ( accessorDef.sparse !== undefined ) {
 
 				const itemSizeIndices = WEBGL_TYPE_SIZES.SCALAR;
@@ -3109,7 +3109,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#textures
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} textureIndex
 	 * @return {Promise<THREE.Texture|null>}
 	 */
@@ -3146,7 +3146,7 @@ class GLTFParser {
 
 		if ( this.textureCache[ cacheKey ] ) {
 
-			// See https://github.com/mrdoob/three.js/issues/21559.
+			// See http<LOCAL_PATH>
 			return this.textureCache[ cacheKey ];
 
 		}
@@ -3402,7 +3402,7 @@ class GLTFParser {
 
 				if ( useDerivativeTangents ) {
 
-					// https://github.com/mrdoob/three.js/issues/11438#issuecomment-507003995
+					// http<LOCAL_PATH>
 					if ( cachedMaterial.normalScale ) cachedMaterial.normalScale.y *= - 1;
 					if ( cachedMaterial.clearcoatNormalScale ) cachedMaterial.clearcoatNormalScale.y *= - 1;
 
@@ -3429,7 +3429,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#materials
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} materialIndex
 	 * @return {Promise<Material>}
 	 */
@@ -3455,7 +3455,7 @@ class GLTFParser {
 		} else {
 
 			// Specification:
-			// https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#metallic-roughness-material
+			// http<LOCAL_PATH>
 
 			const metallicRoughness = materialDef.pbrMetallicRoughness || {};
 
@@ -3513,7 +3513,7 @@ class GLTFParser {
 
 			materialParams.transparent = true;
 
-			// See: https://github.com/mrdoob/three.js/issues/17706
+			// See: http<LOCAL_PATH>
 			materialParams.depthWrite = false;
 
 		} else {
@@ -3607,7 +3607,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#geometry
+	 * Specification: http<LOCAL_PATH>
 	 *
 	 * Creates BufferGeometries from primitives.
 	 *
@@ -3677,7 +3677,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#meshes
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} meshIndex
 	 * @return {Promise<Group|Mesh|SkinnedMesh>}
 	 */
@@ -3825,7 +3825,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#cameras
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} cameraIndex
 	 * @return {Promise<THREE.Camera>}
 	 */
@@ -3861,7 +3861,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#skins
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} skinIndex
 	 * @return {Promise<Skeleton>}
 	 */
@@ -3931,7 +3931,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#animations
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} animationIndex
 	 * @return {Promise<AnimationClip>}
 	 */
@@ -4058,7 +4058,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#nodes-and-hierarchy
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} nodeIndex
 	 * @return {Promise<Object3D>}
 	 */
@@ -4265,7 +4265,7 @@ class GLTFParser {
 	}
 
 	/**
-	 * Specification: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#scenes
+	 * Specification: http<LOCAL_PATH>
 	 * @param {number} sceneIndex
 	 * @return {Promise<Group>}
 	 */
@@ -4276,7 +4276,7 @@ class GLTFParser {
 		const parser = this;
 
 		// Loader returns Group, not Scene.
-		// See: https://github.com/mrdoob/three.js/issues/18342#issuecomment-578981172
+		// See: http<LOCAL_PATH>
 		const scene = new Group();
 		if ( sceneDef.name ) scene.name = parser.createUniqueName( sceneDef.name );
 

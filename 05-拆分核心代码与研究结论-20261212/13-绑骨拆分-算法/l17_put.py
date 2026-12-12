@@ -10,7 +10,7 @@ import ssl
 import sys
 import urllib.request
 
-ROOT = r"<LOCAL_PATH>\13-绑骨拆分-23件刚性蒙皮"
+ROOT = r"<LOCAL_PATH>"
 raw = json.load(open(sys.argv[1], encoding="utf-8"))
 if isinstance(raw, dict):
     # 紧凑格式：公共头 + 凭证池，避免把同一份临时凭证重复转录
@@ -36,7 +36,7 @@ for t in tickets:
     assert len(data) == t["size"], f"size mismatch {t['remote']}: {len(data)} vs {t['size']}"
     h = dict(t["headers"])
     h["Content-Length"] = str(len(data))
-    url = "https://" + t["domain"] + t["path"]
+    url = "http<LOCAL_PATH>" + t["domain"] + t["path"]
     req = urllib.request.Request(url, data=data, headers=h, method="PUT")
     with urllib.request.urlopen(req, timeout=180, context=ctx) as resp:
         status = resp.status

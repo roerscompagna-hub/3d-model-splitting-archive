@@ -13,7 +13,7 @@ import bpy
 from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__)) or os.getcwd()
-SRC = (r"<LOCAL_PATH>\微信\xwechat_files\<WXID>"
+SRC = (r"<LOCAL_PATH><WXID>"
        r"\msg\file\2026-11\SB_wBdvJktSEH-aT6fYHD(1).stl")
 OUT_BLEND = os.path.join(HERE, "new_model_showcase.blend")
 SCALE = 100.0

@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-THREE = r"<LOCAL_PATH>\4-研究调研与文献\09-最小证伪实验\vendor\three.module.js"
+THREE = r"<LOCAL_PATH>"
 
 
 def b64(arr):
@@ -61,7 +61,7 @@ def make_overview(parts, man, colors, mst, root):
     W, H = 1500, 1120
     im = Image.new("RGB", (W, H), "#FAFAF8")
     d = ImageDraw.Draw(im)
-    fp = "C:/Windows/Fonts/msyh.ttc"
+    fp = "<LOCAL_PATH>"
     f = lambda s: ImageFont.truetype(fp, s)
     f13, f14, f16, f20, f28 = f(13), f(14), f(16), f(20), f(28)
 

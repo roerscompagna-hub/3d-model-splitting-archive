@@ -1,7 +1,7 @@
 # 多智能体工作台 · 交接说明（递给 WorkBuddy 继续创作）
 
 > 交接时间：2026-11-05 20:00（Asia/Shanghai）
-> 交接方：DeepSeek Harness 会话（工作区 `D:\deepseek`）
+> 交接方：DeepSeek Harness 会话（工作区 `<LOCAL_PATH>`）
 > 接手方：WorkBuddy 项目 `p_60b122aa9223463cad60cfeb3ed927da`
 > 目的：把已跑通的工作台成果、设计决策、验证状态与未决方向完整交出，便于在 WorkBuddy 里接着创作。
 
@@ -9,7 +9,7 @@
 
 ## 1. 一句话现状
 
-工作台已经是一个**可运行、已端到端验证**的本地 Web 应用：`http://127.0.0.1:8765`，
+工作台已经是一个**可运行、已端到端验证**的本地 Web 应用：`htt<LOCAL_PATH>`，
 桌面图标「多模型工作台」一键启动。它不是演示稿，三套界面、11 个工具、3D 拆件流水线、
 主从自主编排多智能体链路都跑通过并留有运行记录。
 
@@ -17,20 +17,20 @@
 
 | 路径 | 是什么 |
 |---|---|
-| `D:\workbench\server.py` | 后端主程序（约 2048 行，纯 Python 标准库 + trimesh） |
-| `D:\workbench\graph.html` | ComfyUI 式节点图界面（默认首页 `/` 与 `/graph`） |
-| `D:\workbench\console.html` | 主从自主编排控制台（`/console`） |
-| `D:\workbench\index.html` | 最早的三栏界面（`/classic`） |
-| `D:\workbench\config.json` | 4 个模型槽 + 管理者模型 + 3 个子模型 + 编排预算 |
-| `D:\workbench\graph.json` | 已保存的默认节点图（11 节点 14 连线，3D 拆件流程） |
-| `D:\workbench\launch.vbs` / `ensure_port.py` | 启动器与端口清场脚本 |
-| `D:\workbench\runs\*.json` | 每次运行的完整事件流、记忆、答案、verdict |
-| `D:\workbench\previews\*.png` | 模型预览 / 多件彩色预览图 |
-| `D:\workbench\out\split-*\partN.stl` | 切成 N 件的可打印 STL 产物 |
-| `D:\workbench\test\*.png` | 浏览器逐步测试截图（含 `steps-contact-sheet.png` 拼版） |
-| `D:\Users\Desktop\zhuomian\多模型工作台.lnk` | 桌面快捷方式（指向 `wscript.exe D:\workbench\launch.vbs`） |
+| `<LOCAL_PATH>` | 后端主程序（约 2048 行，纯 Python 标准库 + trimesh） |
+| `<LOCAL_PATH>` | ComfyUI 式节点图界面（默认首页 `/` 与 `/graph`） |
+| `<LOCAL_PATH>` | 主从自主编排控制台（`/console`） |
+| `<LOCAL_PATH>` | 最早的三栏界面（`/classic`） |
+| `<LOCAL_PATH>` | 4 个模型槽 + 管理者模型 + 3 个子模型 + 编排预算 |
+| `<LOCAL_PATH>` | 已保存的默认节点图（11 节点 14 连线，3D 拆件流程） |
+| `<LOCAL_PATH>` / `ensure_port.py` | 启动器与端口清场脚本 |
+| `<LOCAL_PATH>` | 每次运行的完整事件流、记忆、答案、verdict |
+| `<LOCAL_PATH>` | 模型预览 / 多件彩色预览图 |
+| `<LOCAL_PATH>` | 切成 N 件的可打印 STL 产物 |
+| `<LOCAL_PATH>` | 浏览器逐步测试截图（含 `steps-contact-sheet.png` 拼版） |
+| `<LOCAL_PATH>` | 桌面快捷方式（指向 `wscript.exe <LOCAL_PATH>`） |
 
-**相关方案与调研文档（同目录 `<LOCAL_PATH>\`）**
+**相关方案与调研文档（同目录 `<LOCAL_PATH>`）**
 - `步骤说明书-AI自动分件管线.md`：原始 8 步管线方案书（Step1 入厂质检 → Step8 评估），
   两个硬约束「拆线隐蔽 / 连接方便」，锚点 `c̄ < 0.4`、水平切基线 `0.764`、水密率 100%。
 - `Step1推敲-入厂质检细化.md`：Step1 的推敲产出与探针。
@@ -67,12 +67,12 @@
 ## 4. 已验证的事实（可复跑）
 
 **3D 拆件**
-- `astronaut_kid.glb`（`<LOCAL_PATH>\02-AstronautKid-宇航员\`）：305,209 顶点 /
+- `astronaut_kid.glb`（`<LOCAL_PATH>`）：305,209 顶点 /
   499,990 面；UV 缝 106,132 条边界，`merge_vertices(merge_tex=True, merge_norm=True)`
   焊成 249,969 顶点 / 0 边界 / 水密。
 - 沿 Y 切两件：241,144 + 268,178 面，体积和 0.081837，**误差 2.34e-06**，全程 7.2s。
 - `split_n(3)`：135,066 / 263,578 / 109,702 面，全部 `watertight`，`volume_err = 0.0`，
-  STL 6.7 / 13.2 / 5.5 MB，彩色预览 `D:\workbench\previews\nparts-1793856467804-3.png`。
+  STL 6.7 / 13.2 / 5.5 MB，彩色预览 `<LOCAL_PATH>`。
 - 性能：一次运行 18.4s → 6.0s（`_geom` 几何缓存 + `_PREVIEW_CACHE`）；
   `asset_profile` 11.8→3.9s、`mesh_qc` 4.8→0.94s、24 个切面候选 0.39s。
 
@@ -99,7 +99,7 @@
 ## 5. 关键限制（接手前必读）
 
 1. **本机没有真模型凭据**：`config.json` 里 DeepSeek `api_key` 为空、Ollama
-   `http://127.0.0.1:11434` 不通、环境变量无 `*_API_KEY`。
+   `htt<LOCAL_PATH>` 不通、环境变量无 `*_API_KEY`。
    所以决策由**离线演示规划器**（`mock_reply` 的演示分支 + `mock_plan` 规则）产生。
    链路、多轮、转交、记忆、预算、并发、中止**全都是真的**，但**不是万能 AI**，界面已明确标注。
    填入 Key 或启动 Ollama 后，同一套 `ORCH_MANAGER_SYS` 决策 JSON 契约由真实模型接管，无需改架构。
@@ -113,7 +113,7 @@
 
 ## 6. 端口冲突（本次刚修，务必注意）
 
-`8765` 曾被**另一个 WorkBuddy 会话**的 `D:\Users\Desktop\zhuomian\rob\main_workbench.py`
+`8765` 曾被**另一个 WorkBuddy 会话**的 `<LOCAL_PATH>`
 （ROS 机器人装配 demo，`start_console(bb, port=8765)`）抢占。Windows 的 `SO_REUSEADDR`
 允许多进程绑同一地址、后绑者截走请求，表现为「打不开了」/ 404。
 
@@ -122,7 +122,7 @@
   `server_bind()` 在 bind **之前** `setsockopt(SO_EXCLUSIVEADDRUSE, 1)`；bind 失败重试 12×0.5s，
   仍失败明确报错退出。实测别的进程再绑得到 `[WinError 10013]`。
 - 新增 `ensure_port.py`：启动前探 `/api/graph` 判断是不是本工作台，列 `netstat` 监听 PID，
-  `taskkill /F` 清掉外来占端口者，日志 `D:\workbench\ensure_port.log`。
+  `taskkill /F` 清掉外来占端口者，日志 `<LOCAL_PATH>`。
 - `launch.vbs` 全 ASCII 重写：用**控制台版 `python.exe`**（不是 pythonw，`cmd /c` 才会等它）
   跑 `ensure_port`，再拉起服务，然后 40×500ms 轮询判活。
 

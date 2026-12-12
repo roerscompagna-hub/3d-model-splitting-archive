@@ -22,12 +22,12 @@ RED = (245, 90, 90)
 GREEN = (102, 215, 154)
 ORANGE = (255, 180, 84)
 PURPLE = (180, 140, 242)
-FONT = r"C:\Windows\Fonts\msyh.ttc"
+FONT = r"<LOCAL_PATH>"
 
 
 def font(sz, bold=False):
     try:
-        return ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc" if bold else FONT, sz)
+        return ImageFont.truetype(r"<LOCAL_PATH>" if bold else FONT, sz)
     except OSError:
         return ImageFont.load_default()
 

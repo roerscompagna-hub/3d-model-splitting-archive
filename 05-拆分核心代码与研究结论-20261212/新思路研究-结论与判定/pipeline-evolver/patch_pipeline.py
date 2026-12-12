@@ -2,7 +2,7 @@
 """把 BOLT01 自测结论固化进流水线本体（保持 CRLF）。"""
 import os
 
-PROTO = r'D:/workbd/2026-10-25-15-27-35/proto'
+PROTO = r'<LOCAL_PATH>'
 
 
 def rep(path, old, new):
