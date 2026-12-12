@@ -1,0 +1,306 @@
+{
+  "load": {
+    "file": "BOLT01_colored.glb",
+    "bodies": 11,
+    "faces": 64472,
+    "scale_factor": 1.0,
+    "extents_mm": [
+      72.99,
+      31.5,
+      120.0
+    ]
+  },
+  "preassembled": {
+    "detected": true,
+    "bodies": 11,
+    "action": "skip_solidify_and_colour_split",
+    "preserve_scale": true,
+    "allow_split": false
+  },
+  "solidify": {
+    "watertight": true,
+    "volume_mm3": 103112.4,
+    "faces": 64472,
+    "pure_face_ratio": 1.0,
+    "skipped": true
+  },
+  "segment": {
+    "blocks": 11,
+    "colours": 11,
+    "noise_colours_dropped": 0,
+    "regularize_on": "none",
+    "skipped": true,
+    "colours_after_transfer": 7
+  },
+  "voxel": {
+    "pitch_mm": 0.0,
+    "solid_voxels": 11,
+    "skipped": true
+  },
+  "pins": 0,
+  "pin_specs": [],
+  "split_parts": 0,
+  "verify": {
+    "parts": 11,
+    "watertight": "11/11",
+    "mass_total_g": 127.9,
+    "support_total_mm2": 1664.8,
+    "parts_needing_support": 2,
+    "seconds": 39.4
+  },
+  "parts": [
+    {
+      "file": "part_00_2e6fb7.stl",
+      "rgb": [
+        46,
+        111,
+        183
+      ],
+      "volume_mm3": 45906.2,
+      "mass_g": 56.92,
+      "extents_mm": [
+        71.4,
+        41.1,
+        28.1
+      ],
+      "watertight": true,
+      "support_mm2": 1019.0,
+      "support_ratio": 0.1041,
+      "contact_mm2": 1089.1,
+      "needs_support": true,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    },
+    {
+      "file": "part_01_eff2f6.stl",
+      "rgb": [
+        239,
+        242,
+        246
+      ],
+      "volume_mm3": 32525.2,
+      "mass_g": 40.33,
+      "extents_mm": [
+        36.0,
+        30.0,
+        40.0
+      ],
+      "watertight": true,
+      "support_mm2": 358.7,
+      "support_ratio": 0.0579,
+      "contact_mm2": 536.3,
+      "needs_support": true,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    },
+    {
+      "file": "part_02_3e4a5c.stl",
+      "rgb": [
+        62,
+        74,
+        92
+      ],
+      "volume_mm3": 7192.0,
+      "mass_g": 8.92,
+      "extents_mm": [
+        18.0,
+        22.0,
+        37.5
+      ],
+      "watertight": true,
+      "support_mm2": 32.0,
+      "support_ratio": 0.013,
+      "contact_mm2": 291.2,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    },
+    {
+      "file": "part_03_3e4a5c.stl",
+      "rgb": [
+        62,
+        74,
+        92
+      ],
+      "volume_mm3": 7192.0,
+      "mass_g": 8.92,
+      "extents_mm": [
+        18.0,
+        22.0,
+        37.5
+      ],
+      "watertight": true,
+      "support_mm2": 32.0,
+      "support_ratio": 0.013,
+      "contact_mm2": 291.2,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    },
+    {
+      "file": "part_04_eff2f6.stl",
+      "rgb": [
+        239,
+        242,
+        246
+      ],
+      "volume_mm3": 4128.6,
+      "mass_g": 5.12,
+      "extents_mm": [
+        15.0,
+        15.0,
+        35.0
+      ],
+      "watertight": true,
+      "support_mm2": 85.8,
+      "support_ratio": 0.0552,
+      "contact_mm2": 77.4,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    },
+    {
+      "file": "part_05_eff2f6.stl",
+      "rgb": [
+        239,
+        242,
+        246
+      ],
+      "volume_mm3": 4128.6,
+      "mass_g": 5.12,
+      "extents_mm": [
+        15.0,
+        15.0,
+        35.0
+      ],
+      "watertight": true,
+      "support_mm2": 85.8,
+      "support_ratio": 0.0552,
+      "contact_mm2": 77.4,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    },
+    {
+      "file": "part_06_e4572e.stl",
+      "rgb": [
+        228,
+        87,
+        46
+      ],
+      "volume_mm3": 848.3,
+      "mass_g": 1.05,
+      "extents_mm": [
+        9.0,
+        9.0,
+        26.0
+      ],
+      "watertight": true,
+      "support_mm2": 51.5,
+      "support_ratio": 0.0702,
+      "contact_mm2": 63.7,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    },
+    {
+      "file": "part_07_2b3038.stl",
+      "rgb": [
+        43,
+        48,
+        56
+      ],
+      "volume_mm3": 818.8,
+      "mass_g": 1.02,
+      "extents_mm": [
+        25.8,
+        14.8,
+        2.4
+      ],
+      "watertight": true,
+      "support_mm2": 0.0,
+      "support_ratio": 0.0,
+      "contact_mm2": 320.3,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    },
+    {
+      "file": "part_08_f3b23c.stl",
+      "rgb": [
+        243,
+        178,
+        60
+      ],
+      "volume_mm3": 257.2,
+      "mass_g": 0.32,
+      "extents_mm": [
+        12.8,
+        12.8,
+        2.0
+      ],
+      "watertight": true,
+      "support_mm2": 0.0,
+      "support_ratio": 0.0,
+      "contact_mm2": 140.2,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    },
+    {
+      "file": "part_09_35d6c4.stl",
+      "rgb": [
+        53,
+        214,
+        196
+      ],
+      "volume_mm3": 57.7,
+      "mass_g": 0.07,
+      "extents_mm": [
+        7.0,
+        7.0,
+        1.5
+      ],
+      "watertight": true,
+      "support_mm2": 0.0,
+      "support_ratio": 0.0,
+      "contact_mm2": 43.7,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    },
+    {
+      "file": "part_10_35d6c4.stl",
+      "rgb": [
+        53,
+        214,
+        196
+      ],
+      "volume_mm3": 57.7,
+      "mass_g": 0.07,
+      "extents_mm": [
+        7.0,
+        7.0,
+        1.5
+      ],
+      "watertight": true,
+      "support_mm2": 0.0,
+      "support_ratio": 0.0,
+      "contact_mm2": 43.7,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    }
+  ]
+}

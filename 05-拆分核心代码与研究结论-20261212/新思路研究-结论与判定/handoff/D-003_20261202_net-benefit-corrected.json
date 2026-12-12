@@ -1,0 +1,40 @@
+{
+  "version": "0.3.0",
+  "id": "D-003",
+  "status": "draft",
+  "claim": "FDM 拆/合判据应判经济净收益而非几何可打印性：净收益 = 打印侧节省 − 装配侧代价 − 风险代价；几何（含零支撑角）只是输入特征。FDM 上拆件可能反向亏损，因为打印时间随总表面积增长。",
+  "warnings": [
+    {
+      "date": "2026-12-02",
+      "mark": "⚠️ 已过时（经济量无出处）",
+      "evidence": "failure_rate=0.1 是行业经验猜测、无独立来源；postprocess_cost=0 仅为占位而非可核实结论。实测 p=0.411（Song & Telenko 2019）与 p=0.194（Verma 2026）推翻单一常数口径。",
+      "current": "D-004 承接：失败率按环境取值并按件数复合 P=1−(1−p)^n；判错依据见 corrections.jsonl C-003",
+      "rule": "§9：原文一字不动保留；网站对话禁止实现本条"
+    }
+  ],
+  "process": "FDM",
+  "confidence": 0.75,
+  "evidence": {
+    "source_id": "10.1111/cgf.12353",
+    "locator": "Abstract + Section 8 Conclusions + Fig.1",
+    "data": "Objet30 案例 13.5h→9.5h(-30%)、351g→229g(-34%)、装配 15min；结论节明确 FDM(Replicator) 收益最差：件数增→总表面积增→FDM 按表面积耗时"
+  },
+  "boundaries": [
+    "数值来自 Objet30 单案例，不是 FDM 普适收益；FDM 侧只取『反向亏损』的定性结论",
+    "单件/小批量场景，非 Oh2018 的 3000 件大批量场景",
+    "净收益公式结构成立，但各项权重尚未标定"
+  ],
+  "counterexamples": [
+    "FDM 上拆件数增加导致总表面积上升时，打印侧反而更慢——净收益为负，不该拆",
+    "外观件切在脸/徽标上：几何与装配全通过但卖不掉，须计入 aesthetic 代价",
+    "薄壁易变形件拆分后装配合格率下降，失败率项可能翻转结论"
+  ],
+  "supersedes": "D-002",
+  "economics": {
+    "assembly_time": 15,
+    "postprocess_cost": 0,
+    "failure_rate": 0.1
+  },
+  "economics_note": "assembly_time=15 来自 PackMerger Fig.1 实测（Objet30 案例人工胶接 15min）；failure_rate=0.1 是行业经验值（非该论文数据，待独立来源确认）；postprocess_cost=0 表示暂无可核实数据，显式置零而非用文字搪塞",
+  "note": "本条 supersedes D-002：D-002 用文字说明凑过三件套断言，且 source_id 分号拼接多 DOI、含臆造 DOI（2755073）。D-002 原文保留不改，见 corrections.jsonl C-001/C-002。"
+}

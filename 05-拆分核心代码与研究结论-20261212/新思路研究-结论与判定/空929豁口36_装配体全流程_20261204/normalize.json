@@ -1,0 +1,109 @@
+{
+  "source": "空-929-豁口36_michael.STL",
+  "source_encoding": "GBK (solid name contains Chinese)",
+  "raw_faces": 717524,
+  "raw_volume_mm3": 9843.572318604349,
+  "body_count": 8,
+  "kept_bodies": 1,
+  "clean_faces": 717514,
+  "clean_volume_mm3": 9843.572318604349,
+  "clean_watertight": true,
+  "clean_is_volume": true,
+  "clean_euler": 2,
+  "clean_extents_mm": [
+    32.0,
+    54.8426,
+    48.9443
+  ],
+  "dropped": [
+    {
+      "idx": 1,
+      "faces": 2,
+      "volume_mm3": 0.0,
+      "watertight": true,
+      "extents": [
+        0.00211,
+        0.00269,
+        0.00041
+      ],
+      "keep": false
+    },
+    {
+      "idx": 2,
+      "faces": 1,
+      "volume_mm3": 2.20441159164187e-07,
+      "watertight": false,
+      "extents": [
+        0.00116,
+        0.00149,
+        0.00318
+      ],
+      "keep": false
+    },
+    {
+      "idx": 3,
+      "faces": 1,
+      "volume_mm3": 2.20441159164187e-07,
+      "watertight": false,
+      "extents": [
+        0.00116,
+        0.00149,
+        0.00318
+      ],
+      "keep": false
+    },
+    {
+      "idx": 4,
+      "faces": 1,
+      "volume_mm3": 2.20441159164187e-07,
+      "watertight": false,
+      "extents": [
+        0.00116,
+        0.00149,
+        0.00318
+      ],
+      "keep": false
+    },
+    {
+      "idx": 5,
+      "faces": 2,
+      "volume_mm3": 3.529303946892918e-23,
+      "watertight": true,
+      "extents": [
+        0.00097,
+        0.00163,
+        0.00341
+      ],
+      "keep": false
+    },
+    {
+      "idx": 6,
+      "faces": 2,
+      "volume_mm3": 0.0,
+      "watertight": true,
+      "extents": [
+        0.00096,
+        0.00159,
+        0.00333
+      ],
+      "keep": false
+    },
+    {
+      "idx": 7,
+      "faces": 2,
+      "volume_mm3": 0.0,
+      "watertight": true,
+      "extents": [
+        0.0009,
+        0.0016,
+        0.00332
+      ],
+      "keep": false
+    }
+  ],
+  "outputs": [
+    "raw_binary.stl",
+    "clean.stl"
+  ],
+  "seconds": 13.87
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "claim_source",
+    "check": "结论有可溯源 source_id",
+    "op": "nonempty",
+    "expected": true,
+    "source": { "field": "evidence.source_id" },
+    "severity": "blocker"
+  },
+  {
+    "id": "claim_locator",
+    "check": "证据有页码或实测定位",
+    "op": "nonempty",
+    "expected": true,
+    "source": { "field": "evidence.locator" },
+    "severity": "blocker"
+  },
+  {
+    "id": "process_fdm",
+    "check": "工艺标注为 FDM",
+    "op": "eq",
+    "expected": "FDM",
+    "source": { "field": "process" },
+    "severity": "blocker"
+  },
+  {
+    "id": "economics_triplet",
+    "check": "拆合判据含装配工时/后处理成本/失败率",
+    "op": "all_of",
+    "expected": ["economics.assembly_time", "economics.postprocess_cost", "economics.failure_rate"],
+    "source": { "field": "economics" },
+    "severity": "blocker"
+  },
+  {
+    "id": "confidence_gate",
+    "check": "置信度不低于 0.6",
+    "op": "confidence",
+    "expected": 0.6,
+    "source": { "field": "confidence" },
+    "severity": "blocker"
+  },
+  {
+    "id": "counterexamples_present",
+    "check": "列出了反例或失效条件",
+    "op": "nonempty",
+    "expected": true,
+    "source": { "field": "counterexamples" },
+    "severity": "blocker"
+  },
+  {
+    "id": "status_draft_or_verified",
+    "check": "状态合法",
+    "op": "in",
+    "expected": ["draft", "verified", "superseded"],
+    "source": { "field": "status" },
+    "severity": "blocker"
+  },
+  {
+    "id": "supersedes_rule",
+    "check": "§9 覆盖式改写防护：标 superseded 时必须指向更正条目",
+    "op": "supersedes",
+    "expected": "supersedes 非空且非自引用",
+    "if_field": "status",
+    "if_equals": "superseded",
+    "source": { "field": "supersedes" },
+    "severity": "blocker"
+  }
+]

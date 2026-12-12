@@ -1,0 +1,46 @@
+{
+  "state": "pass",
+  "checks": [
+    {
+      "check": "body_count",
+      "expected": ">= 6",
+      "actual": 11,
+      "ratio": 1.0,
+      "ok": true
+    },
+    {
+      "check": "volume",
+      "expected": "|dV|/V <= 0.05",
+      "actual": 0.0,
+      "v_in": 103112.4,
+      "v_out": 103112.4,
+      "ok": true
+    },
+    {
+      "check": "sample_overlap",
+      "expected": ">= 0.9999",
+      "actual": 1.0,
+      "n_voxels_in": 1329,
+      "pitch": 5.0,
+      "ok": true
+    },
+    {
+      "check": "surface_signature",
+      "expected": "<= 0.15",
+      "actual": 0.0,
+      "ok": "True"
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "input_bodies": 11,
+    "output_bodies": 11,
+    "volume_in": 103112.4,
+    "volume_out": 103112.4,
+    "volume_drift": 0.0,
+    "sample_overlap": 1.0,
+    "surface_signature_l1": 0.0,
+    "input": "D:\\workbd\\step_probe\\BOLT01_colored.glb",
+    "output": "D:\\workbd\\step_probe\\combo_runs\\E_fixed\\assembly.glb"
+  }
+}

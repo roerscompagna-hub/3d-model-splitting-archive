@@ -1,0 +1,59 @@
+{
+  "original_faces": 500000,
+  "rows": [
+    {
+      "target": 50000,
+      "actual": 49998,
+      "watertight": false,
+      "euler": 10,
+      "vol_drift_pct": 0.152,
+      "iou": 0.97672,
+      "sec": 1.6
+    },
+    {
+      "target": 100000,
+      "actual": 99998,
+      "watertight": false,
+      "euler": -17,
+      "vol_drift_pct": 0.079,
+      "iou": 0.982919,
+      "sec": 1.4
+    },
+    {
+      "target": 150000,
+      "actual": 150000,
+      "watertight": false,
+      "euler": -30,
+      "vol_drift_pct": 0.05,
+      "iou": 0.987578,
+      "sec": 1.4
+    },
+    {
+      "target": 200000,
+      "actual": 200000,
+      "watertight": false,
+      "euler": -46,
+      "vol_drift_pct": 0.034,
+      "iou": 0.989136,
+      "sec": 1.5
+    },
+    {
+      "target": 300000,
+      "actual": 300000,
+      "watertight": false,
+      "euler": -60,
+      "vol_drift_pct": 0.018,
+      "iou": 0.99121,
+      "sec": 1.9
+    },
+    {
+      "target": 400000,
+      "actual": 400000,
+      "watertight": true,
+      "euler": -64,
+      "vol_drift_pct": 0.007,
+      "iou": 0.994824,
+      "sec": 2.4
+    }
+  ]
+}

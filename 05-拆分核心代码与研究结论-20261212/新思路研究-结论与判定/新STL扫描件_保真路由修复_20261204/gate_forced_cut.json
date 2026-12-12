@@ -1,0 +1,31 @@
+{
+  "state": "pass",
+  "checks": [
+    {
+      "check": "body_count",
+      "expected": ">= 1",
+      "actual": 2,
+      "ratio": 2.0,
+      "ok": true
+    },
+    {
+      "check": "volume",
+      "expected": "|dV|/V <= 0.05",
+      "actual": 0.0,
+      "v_in": 56094.1,
+      "v_out": 56094.1,
+      "ok": true
+    },
+    {
+      "check": "sample_overlap",
+      "expected": ">= 0.9999",
+      "actual": 1.0,
+      "n_voxels_in": 1446,
+      "pitch": 4.216,
+      "ok": true
+    },
+    {
+      "check": "surface_signature",
+      "expected": "<= 0.15",
+      "actual": 0.12287,
+      "ok": 

@@ -1,0 +1,78 @@
+{
+  "file": "djtyg549T9wiY0RqqPMwV(1).stl",
+  "load_seconds": 0.31,
+  "raw": {
+    "vertices": 1492314,
+    "faces": 497438,
+    "extents": [
+      0.7834,
+      0.4285,
+      1.0323
+    ],
+    "bounds": [
+      [
+        -0.3917,
+        -0.2176,
+        0.0
+      ],
+      [
+        0.3917,
+        0.2109,
+        1.0323
+      ]
+    ],
+    "is_watertight": false,
+    "is_volume": false,
+    "euler_number": 497438,
+    "volume": 0.04854432465138303,
+    "area": 2.610760041729975
+  },
+  "merged": {
+    "vertices": 248661,
+    "faces": 497438,
+    "extents": [
+      0.7834,
+      0.4285,
+      1.0323
+    ],
+    "is_watertight": false,
+    "is_volume": false,
+    "euler_number": -62,
+    "genus": 32,
+    "volume": 0.04854432465138303,
+    "area": 2.610760041729975
+  },
+  "split": {
+    "seconds": 0.69,
+    "body_count": 1,
+    "bodies": [
+      {
+        "idx": 0,
+        "faces": 497442,
+        "vertices": 248661,
+        "watertight": true,
+        "is_volume": true,
+        "euler": -60,
+        "volume": 0.04854446846111817,
+        "extents": [
+          0.7834,
+          0.4285,
+          1.0323
+        ],
+        "bounds": [
+          [
+            -0.3917,
+            -0.2176,
+            0.0
+          ],
+          [
+            0.3917,
+            0.2109,
+            1.0323
+          ]
+        ]
+      }
+    ]
+  },
+  "total_seconds": 2.95
+}

@@ -1,0 +1,105 @@
+{
+  "source": "clean.stl",
+  "whole_support_fast": 908.0000000000002,
+  "whole_support_slow": 1183.2000000000003,
+  "whole_volume": 9843.57210034305,
+  "height_mm": 63.56384889909644,
+  "rows": [
+    {
+      "ncut": 0,
+      "parts": 1,
+      "ok": true,
+      "support_fast": 908.0,
+      "support_slow": 1183.2,
+      "ratio": 1.0,
+      "vol_sum": 9843.6,
+      "per": [],
+      "sec": 0.0
+    },
+    {
+      "ncut": 1,
+      "parts": 2,
+      "ok": true,
+      "support_fast": 1111.5,
+      "support_slow": 1135.8,
+      "ratio": 1.224,
+      "vol_sum": 9843.6,
+      "per": [
+        717.3,
+        394.2
+      ],
+      "sec": 203.8
+    },
+    {
+      "ncut": 2,
+      "parts": 3,
+      "ok": true,
+      "support_fast": 1115.0,
+      "support_slow": 1128.2,
+      "ratio": 1.228,
+      "vol_sum": 9843.6,
+      "per": [
+        552.5,
+        322.4,
+        240.2
+      ],
+      "sec": 123.9
+    },
+    {
+      "ncut": 3,
+      "parts": 4,
+      "ok": true,
+      "support_fast": 1095.2,
+      "support_slow": 1091.4,
+      "ratio": 1.206,
+      "vol_sum": 9843.6,
+      "per": [
+        412.6,
+        284.6,
+        238.2,
+        159.7
+      ],
+      "sec": 184.1
+    },
+    {
+      "ncut": 5,
+      "parts": 6,
+      "ok": true,
+      "support_fast": 1065.3,
+      "support_slow": 995.2,
+      "ratio": 1.173,
+      "vol_sum": 9843.6,
+      "per": [
+        234.4,
+        264.3,
+        179.8,
+        159.8,
+        151.7,
+        75.2
+      ],
+      "sec": 172.1
+    },
+    {
+      "ncut": 9,
+      "parts": 10,
+      "ok": true,
+      "support_fast": 954.1,
+      "support_slow": 895.0,
+      "ratio": 1.051,
+      "vol_sum": 9843.6,
+      "per": [
+        110.7,
+        122.9,
+        150.6,
+        99.2,
+        105.9,
+        93.6,
+        86.1,
+        85.8,
+        76.2,
+        23.2
+      ],
+      "sec": 227.8
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "modules": [
+    {
+      "id": "M1",
+      "name": "支撑闸门 split_for_support",
+      "role": "拆:降支撑",
+      "params": {
+        "threshold_mm2": 150,
+        "axes": "X/Y/Z",
+        "recursion": 2,
+        "gain": 0.5,
+        "rollback": true
+      },
+      "metrics": {
+        "samples": 6,
+        "support_off_avg": 4572.9,
+        "support_on_avg": 702.5,
+        "support_drop_pct": 84.6,
+        "parts_off_avg": 4.67,
+        "parts_on_avg": 8.5,
+        "coverage_delta_avg": -0.0383,
+        "purity_delta_avg": -0.0808,
+        "still_need_support_models": [
+          "CesiumMilkTruck",
+          "BarramundiFish",
+          "MaterialsVariantsShoe",
+          "ToyCar"
+        ]
+      },
+      "source": "proto/ab_gate.json（6 真实公开样本，pipeline.run 全链路实跑）",
+      "evidence": "闸门开后支撑 1908→152 等，普降 73~92%；件数约翻倍；coverage 掉 0.04~0.06"
+    },
+    {
+      "id": "M2",
+      "name": "体素分层定向 supportlib.orient",
+      "role": "摆:定姿态",
+      "params": {
+        "criterion": "体素下方0.8mm无材料=悬空",
+        "n_rand": 60,
+        "topk": 24
+      },
+      "metrics": {
+        "models": 17,
+        "auth_support_total": 8568.7,
+        "ours_support_total": 8467.6,
+        "after_gate_support_total": 631.2,
+        "old_naive_support_pct": 10.4,
+        "new_voxel_vs_auth": "8468 vs 8569 mm2（追平略优）",
+        "watertight_after": 14
+      },
+      "source": "proto/bench_split.json + out_prince/orient_bench.json + 分色拆件-算法实测报告.md §0.4(2)",
+      "evidence": "人工摆放 17 件支撑 8569mm²；纯法向定向 10.4%；体素分层定向 8468mm²"
+    },
+    {
+      "id": "M3",
+      "name": "标签正则化 regularize_on=solid",
+      "role": "拆:保色",
+      "params": {
+        "regularize_on": "solid"
+      },
+      "metrics": {
+        "models": 6,
+        "cov_delta_avg": 0.0245,
+        "pur_delta_avg": 0.0164,
+        "best_gain": "CesiumMilkTruck coverage 0.714→0.841, purity 0.811→0.921",
+        "worst_loss": "BarramundiFish coverage 0.803→0.778"
+      },
+      "source": "proto/ab_reg.json（6 样本 A/B 实跑）",
+      "evidence": "solid 平均略优，MilkTruck 大赢；渐变贴图样本有损失"
+    },
+    {
+      "id": "M4",
+      "name": "体素采色源 vox_color_src=solid",
+      "role": "拆:保色",
+      "params": {
+        "vox_color_src": "solid"
+      },
+      "metrics": {
+        "models": 4,
+        "cov_delta_avg": 0.0248,
+        "verdict": "报告 §0.5 结论：raw 是净负收益，回退 solid"
+      },
+      "source": "proto/ab_voxcolor.json（4 样本 A/B 实跑）",
+      "evidence": "MilkTruck −0.046 / Shoe −0.049 / Barramundi +0.004 / ToyCar −0.008（raw−solid）"
+    },
+    {
+      "id": "M5",
+      "name": "MaxRects 摆盘 pack",
+      "role": "排:上床",
+      "params": {
+        "bed_mm": 256,
+        "margin": 6,
+        "gap": 5
+      },
+      "metrics": {
+        "demo": "7 件全部排进 256×256 床",
+        "plates_note": "bambu_out 多组 H300~H1070 真实输出",
+        "algorithm": "MaxRects（非 GA nesting）",
+        "known_gap": "未做 2D nesting GA；未做方向-排版联合优化"
+      },
+      "source": "proto/pipeline.py pack() + 分色拆件-算法实测报告.md §六",
+      "evidence": "能排进床，但是矩形近似，非文献里的 2D nesting GA"
+    },
+    {
+      "id": "M6",
+      "name": "盲孔+定位销",
+      "role": "装:连接",
+      "params": {
+        "pin_d": 5.0,
+        "pin_l": 4.0,
+        "clear": 0.2
+      },
+      "metrics": {
+        "source": "JointForge FDM 推荐值 + 项目实测",
+        "known_issue": "销在切分前打，闸门可能切过销（报告 §八.8 未解决）",
+        "sota": "SNAP3D 物理仿真优化稳定性 0%→95%（预印本，CC BY-NC 不可商用）"
+      },
+      "source": "分色拆件-算法实测报告.md §六 + §八.4 + 资料汇总 SNAP3D",
+      "evidence": "本地用固定参数；SOTA 用仿真优化，两者机制同源"
+    },
+    {
+      "id": "M7",
+      "name": "入厂体检 analyze_3mf / verify",
+      "role": "检:前置",
+      "params": {
+        "checks": "水密/连通/单位/坐标原点/装配位是否存在"
+      },
+      "metrics": {
+        "finding": "小王子 17 件局部坐标全在原点、装配位丢失",
+        "pitfall": "未体检直接 dump 导致误改三处算法，A/B 后回退一处"
+      },
+      "source": "分色拆件-算法实测报告.md §0.4(1) + proto/analyze_3mf.py",
+      "evidence": "先体检再动手，避免把输入缺陷当算法 bug"
+    },
+    {
+      "id": "M8",
+      "name": "纯色面峰值检测 + ΔE≥12",
+      "role": "拆:调色",
+      "params": {
+        "pure_face_tol": 4.0,
+        "deltaE": 12,
+        "min_share": 0.0008
+      },
+      "metrics": {
+        "result": "7 色手办识别误差 ≤2/255",
+        "trap": "k-means 把 124 面眼睛吞掉（面积加权 K=7 无黑色）"
+      },
+      "source": "分色拆件-算法实测报告.md §二",
+      "evidence": "手办扁平色块用峰值检测，不用 k-means"
+    }
+  ],
+  "data_sources": [
+    "ab_gate.json",
+    "bench_split.json",
+    "orient_bench.json",
+    "ab_reg.json",
+    "ab_voxcolor.json",
+    "ab_smooth.json",
+    "分色拆件-算法实测报告.md",
+    "怎么拆怎么摆_资料汇总_20261203.md"
+  ],
+  "note": "全为本地真实评测数据或项目实测报告；文献方法(SNAP3D/Chopper/Shen/Oh)只在 evidence 中作为对照，不混入数字"
+}

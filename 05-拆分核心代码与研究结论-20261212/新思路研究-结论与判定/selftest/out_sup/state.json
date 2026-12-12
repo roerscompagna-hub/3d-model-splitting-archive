@@ -1,0 +1,6 @@
+{
+  "state": "continue",
+  "reason": "失败项有变化且预算未耗尽",
+  "round": 1,
+  "failures": 1
+}

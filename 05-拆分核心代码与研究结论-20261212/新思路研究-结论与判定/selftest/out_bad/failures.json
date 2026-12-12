@@ -1,0 +1,52 @@
+[
+  {
+    "check": "结论有可溯源 source_id",
+    "expected": true,
+    "actual": "",
+    "delta": null,
+    "evidence": "selftest/bad.json#evidence.source_id",
+    "severity": "blocker"
+  },
+  {
+    "check": "证据有页码或实测定位",
+    "expected": true,
+    "actual": "",
+    "delta": null,
+    "evidence": "selftest/bad.json#evidence.locator",
+    "severity": "blocker"
+  },
+  {
+    "check": "拆合判据含装配工时/后处理成本/失败率",
+    "expected": [
+      "economics.assembly_time",
+      "economics.postprocess_cost",
+      "economics.failure_rate"
+    ],
+    "actual": {
+      "missing": [
+        "economics.assembly_time",
+        "economics.postprocess_cost",
+        "economics.failure_rate"
+      ]
+    },
+    "delta": null,
+    "evidence": "selftest/bad.json#economics",
+    "severity": "blocker"
+  },
+  {
+    "check": "置信度不低于 0.6",
+    "expected": 0.6,
+    "actual": 0.0,
+    "delta": 0.6,
+    "evidence": "selftest/bad.json#confidence",
+    "severity": "blocker"
+  },
+  {
+    "check": "列出了反例或失效条件",
+    "expected": true,
+    "actual": [],
+    "delta": null,
+    "evidence": "selftest/bad.json#counterexamples",
+    "severity": "blocker"
+  }
+]

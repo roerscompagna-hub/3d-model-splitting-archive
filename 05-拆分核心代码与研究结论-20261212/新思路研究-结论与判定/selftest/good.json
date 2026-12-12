@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0",
+  "id": "D-001",
+  "status": "draft",
+  "claim": "切件总时间收益需同时计入装配工时、后处理与失败率",
+  "process": "FDM",
+  "confidence": 0.75,
+  "evidence": {
+    "source_id": "10.1016/j.addma.2018.01.001",
+    "locator": "Fig.7 / Table 3",
+    "data": "打印时间-30%"
+  },
+  "boundaries": [],
+  "counterexamples": [
+    "薄壁易变形件拆分后装配合格率下降"
+  ],
+  "supersedes": null,
+  "economics": {
+    "assembly_time": 15,
+    "postprocess_cost": 8.5,
+    "failure_rate": 0.07
+  }
+}

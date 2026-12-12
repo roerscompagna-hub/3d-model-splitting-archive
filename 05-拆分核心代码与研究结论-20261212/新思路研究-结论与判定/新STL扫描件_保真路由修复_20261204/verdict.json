@@ -1,0 +1,25 @@
+{
+  "state": "pass",
+  "reason": "无 open 失败项，且失败项集合未停滞",
+  "total": 12,
+  "open": 0,
+  "rounds": {
+    "1": [
+      "sample_overlap|0.94191",
+      "sample_overlap|0.9592",
+      "surface_signature|0.17167",
+      "surface_signature|1.28049",
+      "volume|0.07724",
+      "volume|1.03912"
+    ],
+    "2": [
+      "sample_overlap|0.94537",
+      "sample_overlap|0.95436",
+      "surface_signature|0.16859",
+      "surface_signature|0.51516",
+      "volume|0.05451",
+      "volume|0.88274"
+    ]
+  },
+  "unresolved": []
+}

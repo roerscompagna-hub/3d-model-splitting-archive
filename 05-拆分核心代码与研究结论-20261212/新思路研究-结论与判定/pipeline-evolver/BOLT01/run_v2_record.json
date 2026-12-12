@@ -1,0 +1,55 @@
+{
+  "input": "D:/workbd/step_probe/BOLT01_colored.glb",
+  "output_dir": "<LOCAL_PATH>/新思路研究skill/pipeline-evolver/BOLT01\\run_v2",
+  "started": "2026-12-03T13:54:20",
+  "solidify": {
+    "ok": true,
+    "watertight": true,
+    "euler": 22,
+    "faces": 40000,
+    "vol_in": 103112.4,
+    "vol_out": 103109.8,
+    "grid_none": true,
+    "seconds": 0.22
+  },
+  "run": {
+    "ok": true,
+    "preassembled": {
+      "detected": true,
+      "bodies": 11,
+      "action": "skip_solidify_and_colour_split",
+      "preserve_scale": true,
+      "allow_split": false
+    },
+    "verify": {
+      "parts": 11,
+      "watertight": "11/11",
+      "mass_total_g": 127.9,
+      "support_total_mm2": 1664.8,
+      "parts_needing_support": 2,
+      "seconds": 39.4
+    },
+    "parts": 11,
+    "seconds": 39.5
+  },
+  "gate": {
+    "returncode": 0,
+    "stdout": "GEOMETRY GATE: PASS  failures=0\nreport -> <LOCAL_PATH>/新思路研究skill/pipeline-evolver/BOLT01\\gate_run_v2.json",
+    "stderr": "",
+    "report": "<LOCAL_PATH>/新思路研究skill/pipeline-evolver/BOLT01\\gate_run_v2.json",
+    "state": "pass",
+    "summary": {
+      "input_bodies": 11,
+      "output_bodies": 11,
+      "volume_in": 103112.4,
+      "volume_out": 103112.4,
+      "volume_drift": 0.0,
+      "sample_overlap": 1.0,
+      "surface_signature_l1": 0.0,
+      "input": "D:\\workbd\\step_probe\\BOLT01_colored.glb",
+      "output": "D:\\workbuddy产物\\新思路研究skill\\pipeline-evolver\\BOLT01\\run_v2\\assembly.glb"
+    },
+    "failures": []
+  },
+  "finished": "2026-12-03T13:55:09"
+}

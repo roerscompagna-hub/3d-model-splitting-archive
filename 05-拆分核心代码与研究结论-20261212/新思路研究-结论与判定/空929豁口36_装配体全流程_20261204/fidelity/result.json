@@ -1,0 +1,44 @@
+{
+  "src": "<LOCAL_PATH>/新思路研究skill/空929豁口36_装配体全流程_20261204/clean.stl",
+  "gate_mm2": 150.0,
+  "rows": [
+    {
+      "strategy": "A",
+      "allow_split": false,
+      "gate_mm2": 1000000000000.0,
+      "ok": true,
+      "route": "fidelity_mesh",
+      "parts": 1,
+      "support": 1183.2,
+      "need": 0,
+      "wt": "1/1",
+      "mass": 12.2,
+      "split_parts": 0,
+      "plane_cut": null,
+      "sec": 64.7
+    },
+    {
+      "strategy": "B",
+      "allow_split": true,
+      "gate_mm2": 150.0,
+      "ok": true,
+      "route": "fidelity_mesh",
+      "parts": 1,
+      "support": 1183.2,
+      "need": 1,
+      "wt": "1/1",
+      "mass": 12.2,
+      "split_parts": 0,
+      "plane_cut": null,
+      "sec": 65.6
+    }
+  ],
+  "decision": {
+    "drop": 0.0,
+    "part_growth": 0.0,
+    "benefit_ratio": 0.0,
+    "keep_gate": false,
+    "chosen": "A",
+    "rule": "drop>=0.80 and benefit_ratio>=1.0 -> keep B else A"
+  }
+}

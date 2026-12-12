@@ -1,0 +1,8 @@
+{
+  "state": "pass",
+  "reason": "无 open 失败项，且失败项集合未停滞",
+  "total": 0,
+  "open": 0,
+  "rounds": {},
+  "unresolved": []
+}

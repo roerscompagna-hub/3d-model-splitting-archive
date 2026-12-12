@@ -1,0 +1,38 @@
+{
+  "version": "0.1.0",
+  "id": "D-000",
+  "status": "draft",
+  "claim": "FDM 拆/合判据若要成立，不能只用几何代价场；必须同时计入装配工时、后处理成本与失败率，否则判据退化为接近随机（旧项目 AUC=0.5185）。",
+  "process": "FDM",
+  "confidence": 0.8,
+  "evidence": {
+    "source_id": "internal:3D模型拆分_聊天记忆与项目总结_20261201.zip/项目总结.md",
+    "locator": "判错结论节 / AUC=0.5185 与 2119 条真值",
+    "data": "纯几何判据 AUC=0.5185 ≈ 随机；三件套为修正必要条件"
+  },
+  "boundaries": [
+    "来源为项目内部实测归档，非同行评审文献",
+    "仅适用于 FDM，SLS/MJF 不成立",
+    "判据是否满足仍需独立样本验证"
+  ],
+  "counterexamples": [
+    "若装配工时极高（如需要胶接+定位工装），即使打印时间省 30% 也可能不该切",
+    "薄壁易变形件拆分后装配合格率下降，失败率项会翻转结论"
+  ],
+  "supersedes": null,
+  "economics": {
+    "assembly_time": "必须入账（分钟）",
+    "postprocess_cost": "必须入账（元）",
+    "failure_rate": "必须入账（比例）"
+  },
+  "note": "端到端试跑样例：verdict 形式判定 pass，但尚未 ingest 第二大脑，status 保持 draft，禁止网站对话实现。",
+  "warnings": [
+    {
+      "date": "2026-12-02",
+      "mark": "⚠️ 合成自测夹具，不是研究结论",
+      "evidence": "economics 三件套故意填中文说明，用于验证旧版 low assertion；加严 numeric/all_numeric 后本条目应判失败",
+      "current": "D-004（失败复合）/ D-005（净收益门槛）",
+      "rule": "网站对话禁止实现 D-000；它只用于判定器回归测试"
+    }
+  ]
+}

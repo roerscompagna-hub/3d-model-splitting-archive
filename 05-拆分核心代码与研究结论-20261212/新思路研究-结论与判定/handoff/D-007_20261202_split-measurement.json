@@ -1,0 +1,91 @@
+{
+  "version": "0.7.0",
+  "id": "D-007",
+  "status": "draft",
+  "claim": "D-006 双账公式中的 s_time / m_save 应从『支撑策略上界类比』升级为『拆件实测分布』：Demir et al. 2018（DOI 10.1016/j.addma.2018.03.008，FDM，10 个真实拆件模型）Table 2 逐模型反算得打印时间节省均值 0.335（范围 0.104~0.628）、材料节省均值 0.320（范围 0.126~0.562），与正文『FDM 平均 −34%、材料 −32%』交叉吻合。以实测均值代入后，n=2,p=0.411,k=1,T0=10h,a=0.25h 下 μ 翻转门槛由 D-006 乐观口径的 0.185(f_A=0)/0.463(f_A=1) 升到 0.393/1.150；取逐模型最差组合（s=0.104,m=0.126）更达 2.826/4.743。结论：D-006 的门槛是乐观上界，拆件净收益对支撑占比高度敏感，μ 未标定前不得给单点结论，且必须同时报告实测均值与最差档。",
+  "process": "FDM",
+  "confidence": 0.78,
+  "evidence": {
+    "source_id": "10.1016/j.addma.2018.03.008",
+    "locator": "Table 2; Sec. Results/Printer comparison",
+    "data": "FDM 拆件实验 10 模型：打印时间节省均值 0.335（正文 0.34）、材料节省均值 0.320（正文 0.32）；Makerbot 2X/ABS/20% infill/0.2mm"
+  },
+  "supporting_sources": [
+    {
+      "source_id": "10.1111/cgf.12353",
+      "locator": "Abstract",
+      "data": "PackMerger 2014：打印时间 −5~30%、支撑 −15~65%；FDM(Replicator) 收益最差，作对照基线"
+    }
+  ],
+  "model": {
+    "formula": "s_time + mu*m_save > n*a*k/T0 + f_A*(1-(1-p)^n) + (1-f_A)*p",
+    "derivation": "承接 D-006 公式，只替换 s_time/m_save 的取值来源；mu/f_A/a 仍待实测，不给定点",
+    "measured_distribution": {
+      "n_models": 10,
+      "time_saving_avg": 0.335263,
+      "time_saving_range": [
+        0.104,
+        0.628
+      ],
+      "mat_saving_avg": 0.319979,
+      "mat_saving_range": [
+        0.126,
+        0.562
+      ],
+      "source": "R008/boxes/act-criteria/recompute.json",
+      "cross_check": "与正文 0.34/0.32 的绝对差 0.0047/0.00002"
+    },
+    "critical_mu": {
+      "D006_optimistic_s0.30_m0.87": {
+        "fA=0": 0.1851,
+        "fA=1": 0.4633
+      },
+      "D007_measured_mean_s0.335_m0.32": {
+        "fA=0": 0.393,
+        "fA=1": 1.1495
+      },
+      "D007_worst_case_s0.104_m0.126": {
+        "fA=0": 2.8257,
+        "fA=1": 4.7426
+      },
+      "params": "n=2,p=0.411,k=1,T0=10h,a=0.25h；全部为本模型推导，非论文原文"
+    },
+    "why_mu_bound_rose": "m_save 从 0.87（硬件策略上界）降到 0.32（拆件实测），材料账权重被砍到约 1/3，故需要的 mu 提高约 2 倍；拆件收益并非普适"
+  },
+  "boundaries": [
+    "必须区分：本文是拆件（near-convex decomposition + configuration）实验，与 D-006 支撑侧硬件策略（可重构平台/树状支撑/multi-cell）是两类收益，不可混算；本文 0.335 时间节省已含支撑免打与排版优化，不能再叠加 D-006 的 0.33 支撑上界",
+    "FDM 省时 34% 与摘要『up to 65% FDM』及正文另处『64%』矛盾：按 §9 保留矛盾、不裁决；本文取正文明确标注 FDM 的平均值 34%（Table 2 反算 33.5% 佐证），65%/64% 只作上界标注",
+    "Table 2 数字来自 PDF 文本片段解析（原 PDF 下载不完整，无 EOF），非逐格核对原表；10 行全自洽且均值匹配正文作为解析正确性旁证，confidence 已下调，日后拿到完整 PDF 须复核",
+    "装配：论文只给定性『装配远快于去支撑』（Sec.5.4/Table 1），未取到具体分钟数；a=0.25h 仍沿用 Objet30 案例，不冒充 FDM 实测",
+    "模型为消费级小件（Makerbot 2X、ABS、20% 填充、200~250K 面），不等于大尺寸/工程材料/满负载同盘场景",
+    "mu 仍是成本口径的函数（R007 结论），本条只抬高了门槛，不提供 mu 实测值；D-006 原文不作废，作为乐观边界保留"
+  ],
+  "counterexamples": [
+    "若拆件对象是薄壁/曲面件，论文 Limitations 明确指出算法效果差，s_time 可能接近 0，此时 0.335 均值完全不适用，μ 门槛按最差档 2.826/4.743 都未必够",
+    "若 s_time 用了本文 0.335（已含免支撑与排版），又在材料账里再算一次 m_save=0.87 的支撑节省，同一收益双计，产生假阳性『该拆』",
+    "若只取摘要『up to 65% FDM』当均值，会把 μ 门槛压到虚假的低位，重演 D-006 乐观偏差——这是本条要防的核心错误",
+    "若材料成本极低（mu→0.07 全成本口径），即便按实测均值门槛 0.393/1.150，拆 2 件仍不划算；材料账不是总能救回拆件"
+  ],
+  "supersedes": null,
+  "verification": {
+    "ingest_confirmed": false,
+    "page": null,
+    "confirmed_by": null
+  },
+  "economics": {
+    "assembly_time": 15,
+    "postprocess_cost": 0,
+    "failure_rate": 0.411
+  },
+  "economics_note": "沿用 D-006 口径：assembly_time=15min（Objet30 案例，FDM 待实测，本文只给定性）；postprocess_cost=0（手工去支撑时化学项条件性为零，人工并入 labor）；failure_rate=0.411（开放工作室实测）。s_time/m_save 本轮改为拆件实测，mu/f_A/a 仍待实测。",
+  "note": "本条在 D-006 公式内替换 s_time/m_save 的取值来源并抬高门槛，D-006 原文不改（乐观边界保留）。状态 draft：verdict 形式判定通过不等于 verified；入库前需按第二大脑规矩讲 3–5 要点并经用户确认。",
+  "warnings": [
+    {
+      "date": "2026-12-03",
+      "mark": "⚠️ 归因更正：R008『摘要 65% 与正文 34% 混述』为推测错误，非原文事实",
+      "evidence": "R010 多源核实（ScienceDirect/CNKI/Google Scholar/Purdue 摘要原文一致）：up to 65% 后紧跟 (FDM)，36% 后紧跟 (SLA)，工艺归属明确标注；65% 是上界措辞、34% 是 averages to 均值措辞，属口径差异非混述；正文 64% 实为 SLA 数字",
+      "current": "handoff/D-009_20261203_abstract-attribution-correction.json（draft）+ runs/R010/",
+      "rule": "引用 D-007 boundaries 第 2 条时必须说明：『混述』一词已更正为上界 vs 均值口径差异；取 34% 均值的结论与门槛 0.393/1.150 均不变，仅理由更正；原文按 §9 保留不删"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "version": "0.6.0",
+  "id": "D-006",
+  "status": "draft",
+  "claim": "拆/合判据应升级为双账 + 失败归属混合模型：s_time + μ·m_save > n·a·k/T0 + R_mix(n,p,f_A)，其中 μ=原打印材料成本/原机时成本（未实测），m_save=支撑材料节省比例，R_mix=f_A·[1−(1−p)^n]+(1−f_A)·p，f_A=必须整批报废的失败占比（可测，不得先验固定为 0/1）。FFF 支撑侧实测上界为支撑材料最多 −87%、总机时最多 −33%（来自硬件/算法策略，仅作上界类比，不是拆件实测）。引入材料账后 D-005『开放环境任意 n≥2 都不划算』变为条件结论：p=0.411、n=2、k=1 时，f_A=0 需 μ>0.185，f_A=1 需 μ>0.463 才可能翻转；真实 μ 未知，必须标定。失败只能从文献得到 catastrophic/complete/partial 分类，无法直接得到 f_A，判据必须带 failure_log.recovery_scope 字段实测。",
+  "process": "FDM",
+  "confidence": 0.74,
+  "evidence": {
+    "source_id": "10.1108/rpj-03-2025-0094",
+    "locator": "Abstract; Findings",
+    "data": "FFF 支撑最小化：总材料 ≤−36%、支撑材料 ≤−87%、总制造时间 ≤−33%、支撑打印时间 ≤−72%（硬件平台，非拆件）"
+  },
+  "supporting_sources": [
+    {
+      "source_id": "10.1155/mdp2/7334170",
+      "locator": "Table 1",
+      "data": "FDM 普通/树状/multi-cell 支撑：55g·9h13m / 37g·5h56m / 31g·4h37m"
+    },
+    {
+      "source_id": "10.13433/j.cnki.1003-8728.20200278",
+      "locator": "表 2; 表 3",
+      "data": "树状支撑 vs 柱状：支撑质量 −51~66%、打印时间 −19~56%"
+    },
+    {
+      "source_id": "10.18260/p.25066",
+      "locator": "§Qualitative Analysis; Fig.1–Fig.5",
+      "data": ">3000 打印小时、>1000 件；失败分 catastrophic/complete/partial；灾难性两年仅 2 次；partial 可返修"
+    }
+  ],
+  "model": {
+    "formula": "s_time + mu*m_save > n*a*k/T0 + f_A*(1-(1-p)^n) + (1-f_A)*p",
+    "normalization": "全部折算为原整件机时成本 C0 = rate_machine*T0；mu = M0*c_material/C0 无量纲",
+    "f_A_definition": "失败事件中『必须整批报废重打』的占比；由 failure_log.recovery_scope ∈ {batch, part, repair, none} 实测统计",
+    "support_upper_bound": {
+      "m_save_max": 0.87,
+      "time_save_max": 0.33,
+      "note": "FFF 硬件/算法策略上界类比，非拆件实测；不可与 s_time 中的支撑打印时间节省重复计入"
+    },
+    "critical_mu_at_m_save_0_87": {
+      "n=2,p=0.411,k=0,fA=0": 0.128,
+      "n=2,p=0.411,k=1,fA=0": 0.185,
+      "n=2,p=0.411,k=1,fA=1": 0.463,
+      "n=4,p=0.411,k=1,fA=1": 0.781,
+      "n=2,p=0.194,k=1,fA=0": 0.0,
+      "n=2,p=0.194,k=1,fA=1": 0.115
+    },
+    "derivation_note": "临界值均按 s_time 取慷慨上界 0.30、a=0.25h、T0=10h 由本模型推导，不是论文原文；mu 无实测值，只给翻转门槛"
+  },
+  "boundaries": [
+    "支撑节省数据来自可重构平台/树状支撑/multi-cell 床等硬件与切片策略，不是『拆件』实验；只能当收益上界，不能当拆件已验证收益",
+    "s_time 若已含支撑打印时间节省，就不能再在材料账里重复计算同一份时间；材料账只计材料成本",
+    "mu（材料/机时成本比）未标定；0.128~0.781 的临界值只是翻转门槛，不代表真实 mu 落在该区间",
+    "f_A 无法由现有文献直接给出：Jaksic 2015 只给 catastrophic/complete/partial 严重度分类，未统计多件同盘时的失败波及范围",
+    "partial 失败可返修（3D pen/打磨/丙酮），返修工时未计入；完整失败必须重打，但多件同盘时是否整批报废取决于切片策略（逐层 vs 逐件）",
+    "D-005 在『只算时间账』边界内成立；本条在其上扩展双账与 f_A，不 supersede，D-005 原文保留不改"
+  ],
+  "counterexamples": [
+    "若材料成本极低（mu→0）且 s_time 上限只有 0.30，开放工作室 p=0.411 下即使拆 2 件也不可能净收益为正——材料账并非总能救回拆件",
+    "若全部失败都可局部返修（f_A=0、recovery_scope=part/repair），受控 p=0.194、n=2、k=1 时时间账本身就已过门槛，材料账只是加大余量",
+    "若逐件打印（print-by-object）而非逐层，单件失败后其余件可继续，f_A 显著降低；同一几何在不同切片策略下的判据可能翻转",
+    "若支撑节省同时被 s_time 与 m_save 各算一次，会把同一收益重复计入，产生假阳性『该拆』结论"
+  ],
+  "supersedes": null,
+  "verification": {
+    "ingest_confirmed": false,
+    "page": null,
+    "confirmed_by": null
+  },
+  "economics": {
+    "assembly_time": 15,
+    "postprocess_cost": 0,
+    "failure_rate": 0.411
+  },
+  "economics_note": "沿用 D-004/D-005 口径：assembly_time=15min（Objet30 案例，FDM 待实测）；postprocess_cost=0（手工去支撑时化学项条件性为零，人工已并入 labor）；failure_rate=0.411（开放工作室实测）。mu/m_save/f_A 为本轮新增量，均标为待实测或上界类比。",
+  "note": "本条扩展 D-005 为双账 + 失败归属混合模型，状态 draft：verdict 形式判定通过不等于 verified；入库前需按第二大脑规矩讲 3–5 要点并经用户确认。",
+  "warnings": [
+    {
+      "date": "2026-12-02",
+      "mark": "⚠️ 结论边界：μ 是成本口径的函数，翻转门槛不是绝对数",
+      "evidence": "R007 口径演示（M0=200g, c=0.12元/g, T0=10h，仅演示非实测）：rate_machine=5/12/35 元/h 时 μ=0.480/0.200/0.069，横跨本条门槛 0.185(fA=0) 与 0.463(fA=1)",
+      "current": "runs/R007/measurement-plan.md + measurement-plan.json（f_A 与 μ 最小实测方案）",
+      "rule": "引用本条翻转门槛时必须同时说明 rate_machine 口径；μ 未实测前不得给单点结论；μ/k/s_time 三处必须共用同一 rate_machine 定义"
+    },
+    {
+      "date": "2026-12-02",
+      "mark": "⚠️ 结论边界：0.87/0.33 是支撑策略上界类比，非拆件实测，门槛偏乐观",
+      "evidence": "R008 核实 Demir et al. 2018（DOI 10.1016/j.addma.2018.03.008，FDM 真拆件 10 模型）：Table 2 反算时间节省均值 0.335、材料节省均值 0.320（正文 0.34/0.32）；代入后 mu 门槛由 0.185/0.463 升到 0.393/1.150（最差档 2.826/4.743）",
+      "current": "handoff/D-007_20261202_split-measurement.json（draft）+ runs/R008/",
+      "rule": "引用本条 0.185/0.463 门槛时必须标注为乐观上界；不得当作实际拆件收益下的门槛；拆件实测口径见 D-007"
+    }
+  ]
+}

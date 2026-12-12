@@ -1,0 +1,46 @@
+{
+  "state": "pass",
+  "checks": [
+    {
+      "check": "body_count",
+      "expected": ">= 1",
+      "actual": 1,
+      "ratio": 1.0,
+      "ok": true
+    },
+    {
+      "check": "volume",
+      "expected": "|dV|/V <= 0.05",
+      "actual": 0.0,
+      "v_in": 48544.5,
+      "v_out": 48544.5,
+      "ok": true
+    },
+    {
+      "check": "sample_overlap",
+      "expected": ">= 0.9999",
+      "actual": 1.0,
+      "n_voxels_in": 1507,
+      "pitch": 4.3014,
+      "ok": true
+    },
+    {
+      "check": "surface_signature",
+      "expected": "<= 0.15",
+      "actual": 0.0,
+      "ok": "True"
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "input_bodies": 1,
+    "output_bodies": 1,
+    "volume_in": 48544.5,
+    "volume_out": 48544.5,
+    "volume_drift": 0.0,
+    "sample_overlap": 1.0,
+    "surface_signature_l1": 0.0,
+    "input": "D:\\workbuddy产物\\1-分件建模与模型\\新思路研究skill\\djtyg549T9wiY0RqqPMwV_全流程_20261212\\clean.stl",
+    "output": "D:\\workbuddy产物\\1-分件建模与模型\\新思路研究skill\\djtyg549T9wiY0RqqPMwV_全流程_20261212\\fidelity\\B\\assembly.glb"
+  }
+}

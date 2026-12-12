@@ -1,0 +1,79 @@
+{
+  "load": {
+    "file": "clean.stl",
+    "bodies": 1,
+    "faces": 717514,
+    "scale_factor": 1.0,
+    "extents_mm": [
+      32.0,
+      54.84,
+      48.94
+    ]
+  },
+  "fidelity": {
+    "route": "high_genus_scan",
+    "detected": true,
+    "genus": 0,
+    "preserve_scale": true,
+    "skip_solidify": true,
+    "skip_voxel_partition": true,
+    "skip_colour_split": true,
+    "allow_split": false
+  },
+  "solidify": {
+    "watertight": true,
+    "volume_mm3": 9843.6,
+    "faces": 717514,
+    "pure_face_ratio": 1.0,
+    "skipped": true
+  },
+  "segment": {
+    "blocks": 1,
+    "colours": 1,
+    "noise_colours_dropped": 0,
+    "regularize_on": "none",
+    "skipped": true,
+    "colours_after_transfer": 1
+  },
+  "voxel": {
+    "pitch_mm": 0.0,
+    "solid_voxels": 0,
+    "skipped": true
+  },
+  "split_parts": 0,
+  "pins": 0,
+  "pin_specs": [],
+  "verify": {
+    "parts": 1,
+    "watertight": "1/1",
+    "mass_total_g": 12.2,
+    "support_total_mm2": 1183.2,
+    "parts_needing_support": 0,
+    "seconds": 64.7
+  },
+  "parts": [
+    {
+      "file": "part_00_666666.stl",
+      "rgb": [
+        102,
+        102,
+        102
+      ],
+      "volume_mm3": 9843.6,
+      "mass_g": 12.21,
+      "extents_mm": [
+        32.0,
+        41.9,
+        63.6
+      ],
+      "watertight": true,
+      "support_mm2": 1183.2,
+      "support_ratio": 0.1375,
+      "contact_mm2": 214.9,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    }
+  ]
+}

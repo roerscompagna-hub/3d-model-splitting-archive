@@ -1,0 +1,6 @@
+{
+  "state": "stalled",
+  "reason": "连续两轮失败项集合无变化，提前停止",
+  "round": 2,
+  "failures": 5
+}

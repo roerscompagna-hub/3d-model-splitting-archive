@@ -1,0 +1,71 @@
+{
+  "load": {
+    "file": "clean.stl",
+    "faces": 717514,
+    "scale_factor": 1.0,
+    "extents_mm": [
+      32.0,
+      54.84,
+      48.94
+    ]
+  },
+  "colour_source": "vertex",
+  "palette": {
+    "pure_ratio": 1.0,
+    "distinct_colours": 1,
+    "style": "flat"
+  },
+  "solidify": {
+    "watertight": true,
+    "volume_mm3": 9843.6,
+    "faces": 717514,
+    "pure_face_ratio": 1.0
+  },
+  "segment": {
+    "blocks": 1,
+    "colours": 1,
+    "noise_colours_dropped": 0,
+    "regularize_on": "solid",
+    "colours_after_transfer": 1
+  },
+  "voxel": {
+    "pitch_mm": 0.305,
+    "solid_voxels": 403499
+  },
+  "pins": 0,
+  "pin_specs": [],
+  "split_parts": 0,
+  "verify": {
+    "parts": 1,
+    "watertight": "1/1",
+    "mass_total_g": 12.2,
+    "support_total_mm2": 918.1,
+    "parts_needing_support": 0,
+    "seconds": 97.2
+  },
+  "parts": [
+    {
+      "file": "part_00_656665.stl",
+      "rgb": [
+        101,
+        102,
+        101
+      ],
+      "volume_mm3": 9843.6,
+      "mass_g": 12.21,
+      "extents_mm": [
+        32.1,
+        49.3,
+        55.0
+      ],
+      "watertight": true,
+      "support_mm2": 918.1,
+      "support_ratio": 0.1077,
+      "contact_mm2": 146.1,
+      "needs_support": false,
+      "split_of": null,
+      "joint": null,
+      "pins": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "state": "pass",
+  "checks": [
+    {
+      "check": "body_count",
+      "expected": ">= 1",
+      "actual": 1,
+      "ratio": 1.0,
+      "ok": true
+    },
+    {
+      "check": "volume",
+      "expected": "|dV|/V <= 0.05",
+      "actual": 0.0,
+      "v_in": 9843.6,
+      "v_out": 9843.6,
+      "ok": true
+    },
+    {
+      "check": "sample_overlap",
+      "expected": ">= 0.9999",
+      "actual": 1.0,
+      "n_voxels_in": 1943,
+      "pitch": 2.2851,
+      "ok": true
+    },
+    {
+      "check": "surface_signature",
+      "expected": "<= 0.15",
+      "actual": 0.0,
+      "ok": "True"
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "input_bodies": 1,
+    "output_bodies": 1,
+    "volume_in": 9843.6,
+    "volume_out": 9843.6,
+    "volume_drift": 0.0,
+    "sample_overlap": 1.0,
+    "surface_signature_l1": 0.0,
+    "input": "D:\\workbuddy产物\\新思路研究skill\\空929豁口36_装配体全流程_20261204\\clean.stl",
+    "output": "D:\\workbuddy产物\\新思路研究skill\\空929豁口36_装配体全流程_20261204\\fidelity\\B\\assembly.glb"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "strategy": "A",
+      "gate_on": false,
+      "ok": true,
+      "parts": 6,
+      "support": 2979.7,
+      "need": 0,
+      "wt": "6/6",
+      "sec": 26.3,
+      "load": {
+        "file": "BOLT01_colored.glb",
+        "faces": 64472,
+        "scale_factor": 0.833333,
+        "extents_mm": [
+          60.83,
+          26.25,
+          100.0
+        ]
+      },
+      "colour_source": "vertex"
+    },
+    {
+      "strategy": "B",
+      "gate_on": true,
+      "ok": true,
+      "parts": 9,
+      "support": 642.8,
+      "need": 1,
+      "wt": "9/9",
+      "sec": 31.1,
+      "load": {
+        "file": "BOLT01_colored.glb",
+        "faces": 64472,
+        "scale_factor": 0.833333,
+        "extents_mm": [
+          60.83,
+          26.25,
+          100.0
+        ]
+      },
+      "colour_source": "vertex"
+    }
+  ],
+  "decision": {
+    "drop": 0.7843,
+    "part_growth": 0.5,
+    "benefit_ratio": 1.569,
+    "keep_gate": false,
+    "chosen": "A",
+    "rule": "drop>=0.80 and benefit_ratio>=1.0 -> keep B, else rollback A"
+  }
+}

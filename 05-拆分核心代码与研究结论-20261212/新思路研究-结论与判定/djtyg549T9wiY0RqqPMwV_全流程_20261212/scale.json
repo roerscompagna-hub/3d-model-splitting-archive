@@ -1,0 +1,25 @@
+{
+  "source": "djtyg549T9wiY0RqqPMwV(1).stl",
+  "scale": 100.0,
+  "scale_basis": "与 12-04 孪生扫描件同批（50万面/亏格32/1mm量级）；那件×100得101mm手办高度合理，本件×100得约103mm",
+  "raw_faces": 497438,
+  "raw_extents_mm": [
+    0.7834,
+    0.4285,
+    1.0323
+  ],
+  "body_count": 1,
+  "kept_bodies": 1,
+  "clean_faces": 497442,
+  "clean_volume_mm3": 48544.46846111817,
+  "clean_watertight": true,
+  "clean_is_volume": true,
+  "clean_euler": -60,
+  "clean_genus": 31,
+  "clean_extents_mm": [
+    78.337,
+    42.852,
+    103.235
+  ],
+  "seconds": 2.34
+}

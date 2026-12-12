@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0",
+  "id": "D-001",
+  "status": "draft",
+  "claim": "一句话结论，必须可证伪",
+  "process": "FDM",
+  "confidence": 0.0,
+  "evidence": {
+    "source_id": "",
+    "locator": "",
+    "data": ""
+  },
+  "boundaries": [],
+  "counterexamples": [],
+  "supersedes": null,
+  "economics": {
+    "assembly_time": null,
+    "postprocess_cost": null,
+    "failure_rate": null
+  }
+}

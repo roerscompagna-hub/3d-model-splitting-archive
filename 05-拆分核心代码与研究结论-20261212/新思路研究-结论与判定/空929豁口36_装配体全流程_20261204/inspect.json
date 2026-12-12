@@ -1,0 +1,260 @@
+{
+  "file": "空-929-豁口36_michael.STL",
+  "load_seconds": 11.29,
+  "raw": {
+    "vertices": 2152572,
+    "faces": 717524,
+    "extents": [
+      32.0,
+      54.8426,
+      48.9443
+    ],
+    "bounds": [
+      [
+        0.0,
+        8.1574,
+        0.631
+      ],
+      [
+        32.0,
+        63.0,
+        49.5753
+      ]
+    ],
+    "is_watertight": false,
+    "is_volume": false,
+    "euler_number": 717524,
+    "volume": 9843.572318604349,
+    "area": 8605.966523377663
+  },
+  "merged": {
+    "vertices": 358760,
+    "faces": 717524,
+    "extents": [
+      32.0,
+      54.8426,
+      48.9443
+    ],
+    "is_watertight": false,
+    "is_volume": false,
+    "euler_number": 8,
+    "genus": -3,
+    "volume": 9843.572318604349,
+    "area": 8605.966523377663
+  },
+  "split": {
+    "seconds": 0.92,
+    "body_count": 8,
+    "bodies": [
+      {
+        "idx": 0,
+        "faces": 717514,
+        "vertices": 358759,
+        "watertight": true,
+        "is_volume": true,
+        "euler": 2,
+        "volume": 9843.572318604349,
+        "extents": [
+          32.0,
+          54.8426,
+          48.9443
+        ],
+        "bounds": [
+          [
+            0.0,
+            8.1574,
+            0.631
+          ],
+          [
+            32.0,
+            63.0,
+            49.5753
+          ]
+        ]
+      },
+      {
+        "idx": 1,
+        "faces": 1,
+        "vertices": 3,
+        "watertight": false,
+        "is_volume": false,
+        "euler": 1,
+        "volume": -2.20441159164187e-07,
+        "extents": [
+          0.0012,
+          0.0015,
+          0.0032
+        ],
+        "bounds": [
+          [
+            17.022,
+            22.0216,
+            34.945
+          ],
+          [
+            17.0231,
+            22.0231,
+            34.9482
+          ]
+        ]
+      },
+      {
+        "idx": 2,
+        "faces": 1,
+        "vertices": 3,
+        "watertight": false,
+        "is_volume": false,
+        "euler": 1,
+        "volume": 2.20441159164187e-07,
+        "extents": [
+          0.0012,
+          0.0015,
+          0.0032
+        ],
+        "bounds": [
+          [
+            17.022,
+            22.0216,
+            34.945
+          ],
+          [
+            17.0231,
+            22.0231,
+            34.9482
+          ]
+        ]
+      },
+      {
+        "idx": 3,
+        "faces": 1,
+        "vertices": 3,
+        "watertight": false,
+        "is_volume": false,
+        "euler": 1,
+        "volume": 2.20441159164187e-07,
+        "extents": [
+          0.0012,
+          0.0015,
+          0.0032
+        ],
+        "bounds": [
+          [
+            17.022,
+            22.0216,
+            34.945
+          ],
+          [
+            17.0231,
+            22.0231,
+            34.9482
+          ]
+        ]
+      },
+      {
+        "idx": 4,
+        "faces": 2,
+        "vertices": 3,
+        "watertight": true,
+        "is_volume": false,
+        "euler": 2,
+        "volume": -3.529303946892918e-23,
+        "extents": [
+          0.001,
+          0.0016,
+          0.0034
+        ],
+        "bounds": [
+          [
+            17.0194,
+            22.028,
+            34.9315
+          ],
+          [
+            17.0204,
+            22.0296,
+            34.9349
+          ]
+        ]
+      },
+      {
+        "idx": 5,
+        "faces": 2,
+        "vertices": 3,
+        "watertight": true,
+        "is_volume": false,
+        "euler": 2,
+        "volume": 0.0,
+        "extents": [
+          0.0021,
+          0.0027,
+          0.0004
+        ],
+        "bounds": [
+          [
+            13.0173,
+            38.8224,
+            0.6774
+          ],
+          [
+            13.0195,
+            38.825,
+            0.6778
+          ]
+        ]
+      },
+      {
+        "idx": 6,
+        "faces": 2,
+        "vertices": 3,
+        "watertight": true,
+        "is_volume": false,
+        "euler": 2,
+        "volume": 0.0,
+        "extents": [
+          0.001,
+          0.0016,
+          0.0033
+        ],
+        "bounds": [
+          [
+            17.0153,
+            22.026,
+            34.9357
+          ],
+          [
+            17.0162,
+            22.0276,
+            34.939
+          ]
+        ]
+      },
+      {
+        "idx": 7,
+        "faces": 2,
+        "vertices": 3,
+        "watertight": true,
+        "is_volume": false,
+        "euler": 2,
+        "volume": 0.0,
+        "extents": [
+          0.0009,
+          0.0016,
+          0.0033
+        ],
+        "bounds": [
+          [
+            14.9848,
+            22.0274,
+            34.9329
+          ],
+          [
+            14.9857,
+            22.029,
+            34.9362
+          ]
+        ]
+      }
+    ]
+  },
+  "total_seconds": 14.67
+}

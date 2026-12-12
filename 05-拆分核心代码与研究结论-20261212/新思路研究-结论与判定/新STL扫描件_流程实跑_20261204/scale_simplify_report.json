@@ -1,0 +1,80 @@
+{
+  "raw": {
+    "faces": 500000,
+    "area_mm2": 1.8742,
+    "vol_mm3": 0.056094,
+    "mean_edge_mm": 0.003134,
+    "extents_mm": [
+      0.621,
+      0.5399,
+      1.0118
+    ]
+  },
+  "scale_candidates": {
+    "1": {
+      "scale": 1,
+      "faces_per_mm2": 266782.9,
+      "mean_edge_mm": 0.0031,
+      "extents_mm": [
+        0.62,
+        0.54,
+        1.01
+      ]
+    },
+    "10": {
+      "scale": 10,
+      "faces_per_mm2": 2667.8,
+      "mean_edge_mm": 0.0313,
+      "extents_mm": [
+        6.21,
+        5.4,
+        10.12
+      ]
+    },
+    "50": {
+      "scale": 50,
+      "faces_per_mm2": 106.7,
+      "mean_edge_mm": 0.1567,
+      "extents_mm": [
+        31.05,
+        27.0,
+        50.59
+      ]
+    },
+    "100": {
+      "scale": 100,
+      "faces_per_mm2": 26.7,
+      "mean_edge_mm": 0.3134,
+      "extents_mm": [
+        62.1,
+        53.99,
+        101.18
+      ]
+    },
+    "200": {
+      "scale": 200,
+      "faces_per_mm2": 6.7,
+      "mean_edge_mm": 0.6268,
+      "extents_mm": [
+        124.2,
+        107.99,
+        202.37
+      ]
+    }
+  },
+  "simplify": {
+    "target_faces": 30000,
+    "actual_faces": 30000,
+    "vol_before_mm3": 56094.14,
+    "vol_after_mm3": 55941.79,
+    "vol_drift_pct": 0.272,
+    "voxel_iou": 0.982047,
+    "watertight": false,
+    "euler": 5,
+    "extents_mm": [
+      62.07,
+      53.98,
+      101.19
+    ]
+  }
+}

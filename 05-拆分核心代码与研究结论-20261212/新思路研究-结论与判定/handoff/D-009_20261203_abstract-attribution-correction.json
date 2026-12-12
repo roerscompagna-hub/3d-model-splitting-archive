@@ -1,0 +1,54 @@
+{
+  "version": "0.1.0",
+  "id": "D-009",
+  "status": "draft",
+  "date": "2026-12-03",
+  "claim": "R008 关于 Demir 2018 摘要『up to 65% FDM 与 36% SLA 混在一句』的归因为推测错误，按 §9 就地更正：摘要原文括号内已明确标注工艺（65% 为 FDM 上界、36% 为 SLA 均值），正文另处 64% 亦明确为 SLA。因此不存在『工艺混述』，只存在『上界措辞 vs 均值措辞』的口径差异。取正文 FDM averages to 34% 均值的结论、以及 D-007 的 μ 门槛 0.393/1.150 均不变更——本条只更正归因理由与来源标注，不改任何数值结论。同时确认：FDM 装配工时 a 经 7 类公开渠道核查不可达（Table 1 付费墙），继续沿用 Objet30 案例 0.25h 并标注『FDM 未实测』，二手报道的 15min 预处理时间是算法耗时不是人工装配，禁止混用。",
+  "process": "FDM",
+  "confidence": 0.92,
+  "evidence": {
+    "source_id": "10.1016/j.addma.2018.03.008",
+    "locator": "Abstract; Sec. Results/Printer comparison",
+    "data": "多源摘要原文一致：up to 65% (FDM) and 36% (SLA) on average；正文 FDM averages to 34%、SLA 64%；65% 是上界、34% 是均值，口径不同不矛盾"
+  },
+  "supporting_sources": [
+    {
+      "source_id": "10.1111/cgf.12353",
+      "locator": "Abstract",
+      "data": "PackMerger 2014 对照基线，Objet30 单案例装配 15min；本轮用于说明 a 的来源与 Demir 预处理 15min 不同，不可混用"
+    }
+  ],
+  "model": {
+    "formula": "D-009 不改判据公式：s_time + mu*m_save > n*a*k/T0 + f_A*(1-(1-p)^n) + (1-f_A)*p",
+    "numeric_impact": "none",
+    "unchanged_thresholds": {
+      "D007_measured_fA0": 0.393,
+      "D007_measured_fA1": 1.1495
+    },
+    "correction_scope": "仅理由与来源标注：『混述』→『上界 vs 均值口径差异』；数值结论 0.335/0.320/0.393/1.150 全部不变"
+  },
+  "boundaries": [
+    "本条按 §9 更正 R008 的归因，R008/D-007 原文一字不删，只在 verified-sources.json 加 correction_20261203、在 D-007 加 warnings",
+    "a=0.25h 来源仍是 PackMerger Objet30 胶接案例，FDM 未实测；3dput 报道的『15 min preprocessing』是算法分割+排版耗时，不是人工装配，二者名字像但机制不同",
+    "Demir Table 1 的具体装配分钟数经 7 类渠道不可得，本条不虚构该数字；若日后取得完整 PDF 须回填并复核",
+    "65% 作为 FDM 上界仍不得当均值使用（D-007 counterexamples 第 3 条继续有效）：上界 0.65 会把 μ 门槛压到虚假低位，重演 D-006 乐观偏差"
+  ],
+  "counterexamples": [
+    "若把『摘要括号标了 FDM/SLA』误读成『65% 可直接当 FDM 均值』，是把上界措辞 up to 当均值措辞 averages to，结论会系统性偏乐观",
+    "若把 3dput 的 15min preprocessing 当人工装配工时 a 代入，会把算法耗时当人力成本，双重低估拆件代价",
+    "若因『混述』被更正就以为 D-007 的门槛要重算：不会，门槛依赖 s=0.335/m=0.320，与 65% 归因无关"
+  ],
+  "supersedes": null,
+  "verification": {
+    "ingest_confirmed": false,
+    "page": null,
+    "confirmed_by": null
+  },
+  "economics": {
+    "assembly_time": 15,
+    "postprocess_cost": 0,
+    "failure_rate": 0.411
+  },
+  "economics_note": "完全沿用 D-007：assembly_time=15min（Objet30 案例，FDM 待实测）；postprocess_cost=0；failure_rate=0.411。本条不动 economics。",
+  "note": "更正条目。draft 状态：判定器形式通过不等于 verified；入库前需按第二大脑规矩讲 3–5 要点并经用户确认。原文保留见 runs/R010/boxes/act-lit/source-check.json。"
+}

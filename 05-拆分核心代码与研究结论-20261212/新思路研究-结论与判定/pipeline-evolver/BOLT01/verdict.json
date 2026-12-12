@@ -1,0 +1,14 @@
+{
+  "state": "pass",
+  "reason": "无 open 失败项，且失败项集合未停滞",
+  "total": 3,
+  "open": 0,
+  "rounds": {
+    "1": [
+      "sample_overlap|0.62679",
+      "surface_signature|0.52437",
+      "volume|0.39082"
+    ]
+  },
+  "unresolved": []
+}

@@ -1,0 +1,71 @@
+{
+  "state": "fail",
+  "checks": [
+    {
+      "check": "body_count",
+      "expected": ">= 1",
+      "actual": 2,
+      "ratio": 2.0,
+      "ok": true
+    },
+    {
+      "check": "volume",
+      "expected": "|dV|/V <= 0.05",
+      "actual": 0.88274,
+      "v_in": 56094.1,
+      "v_out": 105610.4,
+      "ok": false
+    },
+    {
+      "check": "sample_overlap",
+      "expected": ">= 0.9999",
+      "actual": 0.95436,
+      "n_voxels_in": 1446,
+      "pitch": 4.216,
+      "ok": false
+    },
+    {
+      "check": "surface_signature",
+      "expected": "<= 0.15",
+      "actual": 0.51516,
+      "ok": "False"
+    }
+  ],
+  "failures": [
+    {
+      "check": "volume",
+      "expected": "|Vout-Vin|/Vin <= 0.05",
+      "actual": 0.88274,
+      "delta": 0.83274,
+      "evidence": "Vin=56094.1 Vout=105610.4 mm3",
+      "severity": "blocker"
+    },
+    {
+      "check": "sample_overlap",
+      "expected": "input filled voxels covered by output >= 0.9999",
+      "actual": 0.95436,
+      "delta": -0.04554,
+      "evidence": "1446 voxels inside input; 1380 also inside output; pitch=4.2160mm",
+      "severity": "blocker"
+    },
+    {
+      "check": "surface_signature",
+      "expected": "L1(surface signature) <= 0.15",
+      "actual": 0.51516,
+      "delta": 0.36516,
+      "evidence": "法向主轴×面积分箱的归一化面积分布差异过大；常见于填孔/重铸改变面型",
+      "severity": "blocker"
+    }
+  ],
+  "summary": {
+    "input_bodies": 1,
+    "output_bodies": 2,
+    "volume_in": 56094.1,
+    "volume_out": 105610.4,
+    "volume_drift": 0.88274,
+    "sample_overlap": 0.95436,
+    "surface_signature_l1": 0.51516,
+    "input": "D:\\workbd\\step_probe\\rerun_20261203\\new_model\\model_x100_full.stl",
+    "output": "D:\\workbd\\step_probe\\rerun_20261203\\new_model\\runs\\B\\parts_assembly.glb"
+  }
+}

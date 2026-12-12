@@ -1,0 +1,14 @@
+[
+  {
+    "check": "§9 覆盖式改写防护：标 superseded 时必须指向更正条目",
+    "expected": "supersedes 非空且非自引用",
+    "actual": {
+      "trigger": "superseded",
+      "ref": null,
+      "applied": true
+    },
+    "delta": null,
+    "evidence": "selftest/superseded_bad.json#supersedes",
+    "severity": "blocker"
+  }
+]

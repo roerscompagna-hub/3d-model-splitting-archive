@@ -1,0 +1,41 @@
+{
+  "src": "D:/workbd/step_probe/rerun_20261203/new_model\\model_x100_full.stl",
+  "rows": [
+    {
+      "strategy": "A",
+      "allow_split": false,
+      "gate_mm2": 1000000000000.0,
+      "ok": true,
+      "parts": 1,
+      "support": 2476.9,
+      "need": 0,
+      "wt": "1/1",
+      "mass": 69.6,
+      "split_parts": 0,
+      "preassembled": null,
+      "sec": 20.8
+    },
+    {
+      "strategy": "B",
+      "allow_split": true,
+      "gate_mm2": 150.0,
+      "ok": true,
+      "parts": 1,
+      "support": 2476.9,
+      "need": 1,
+      "wt": "1/1",
+      "mass": 69.6,
+      "split_parts": 0,
+      "preassembled": null,
+      "sec": 23.8
+    }
+  ],
+  "decision": {
+    "drop": 0.0,
+    "part_growth": 0.0,
+    "benefit_ratio": 0.0,
+    "keep_gate": false,
+    "chosen": "A",
+    "rule": "drop>=0.80 and benefit_ratio>=1.0 -> keep B else A"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "id": "D-002",
+  "status": "draft",
+  "claim": "FDM 拆/合判据应判「净收益」而非「几何可打印性」：净收益 = 打印侧节省（支撑/摆放/能否进打印机） − 装配侧代价（装配工时+切口长度+连接设计） − 风险代价（失败率×重打成本）。几何只是输入，不是判据。",
+  "warnings": [
+    {
+      "date": "2026-12-02",
+      "mark": "⚠️ 已证伪（判定层假绿灯）",
+      "evidence": "economics 三件套填的是中文说明而非数值；source_id 分号拼接 4 个 DOI，其中 Wei 2017 的 10.1109/TVCG.2017.2755073 系臆造（正确 2767047）。加严 numeric/all_numeric/DOI 正则断言后本条 2 个 blocker、exhausted。",
+      "current": "结论结构由 D-003 承接，数值口径由 D-004 承接，可计算门槛见 D-005；判错依据见 corrections.jsonl C-001/C-002",
+      "rule": "§9：原文一字不动保留；网站对话禁止实现本条"
+    }
+  ],
+  "process": "FDM",
+  "confidence": 0.8,
+  "evidence": {
+    "source_id": "10.1016/j.addma.2018.04.018;10.1111/cgf.12353;10.1109/TVCG.2017.2755073;10.1007/s00170-020-05262-5",
+    "locator": "Oh2018 Abstract+Intro; Vanek2014 Abstract+Sec8; Wei2017 Abstract; Kadir2020 Abstract",
+    "data": "PackMerger 对 FDM 是收益最差机型（件数增→总表面积增→FDM 按表面积耗时）；PD 五动机中仅 productivity 直接谈效率；Wei 把切口长度写进优化目标；成本模型按技术分类、无通用模型"
+  },
+  "boundaries": [
+    "仅针对 FDM；Objet/SLS/MJF 的节省量不可直接套用",
+    "单件/小批量场景；Oh2018 的 3000 件 standing 策略是另一场景",
+    "PackMerger 的 -30%/-34%/15min 是 Objet30 单案例，不是 FDM 收益",
+    "净收益公式尚未标定权重，属结构判据而非数值判据"
+  ],
+  "counterexamples": [
+    "FDM 上若拆件数增加导致总表面积上升，打印侧可能反而更慢——净收益为负，不该拆",
+    "外观件切在脸/徽标上：几何与装配全通过但卖不掉， aesthetic 代价必须进账",
+    "薄壁易变形件：失败率项可能翻转结论"
+  ],
+  "supersedes": null,
+  "economics": {
+    "assembly_time": "必须入账（分钟）",
+    "postprocess_cost": "必须入账（元，含胶接/打磨/去支撑）",
+    "failure_rate": "必须入账（比例 × 重打成本）"
+  },
+  "note": "本条是对 D-000（三件套必要条件）的深化：D-000 说三件套必须入账，本条给出净收益结构。两者并存，不覆盖。"
+}

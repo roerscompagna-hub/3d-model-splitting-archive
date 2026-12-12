@@ -1,0 +1,98 @@
+{
+  "state": "in_progress",
+  "reason": "有 12 条未解决失败项，但 kind=['geometry_drift'] 有确定可执行动作；执行 next-actions.json 后重跑门禁",
+  "total": 12,
+  "open": 12,
+  "rounds": {
+    "1": [
+      "sample_overlap|0.94191",
+      "sample_overlap|0.9592",
+      "surface_signature|0.17167",
+      "surface_signature|1.28049",
+      "volume|0.07724",
+      "volume|1.03912"
+    ],
+    "2": [
+      "sample_overlap|0.94537",
+      "sample_overlap|0.95436",
+      "surface_signature|0.16859",
+      "surface_signature|0.51516",
+      "volume|0.05451",
+      "volume|0.88274"
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "P-001",
+      "kind": "geometry_drift",
+      "check": "volume",
+      "status": "open"
+    },
+    {
+      "id": "P-002",
+      "kind": "geometry_drift",
+      "check": "sample_overlap",
+      "status": "open"
+    },
+    {
+      "id": "P-003",
+      "kind": "geometry_drift",
+      "check": "surface_signature",
+      "status": "open"
+    },
+    {
+      "id": "P-004",
+      "kind": "geometry_drift",
+      "check": "volume",
+      "status": "open"
+    },
+    {
+      "id": "P-005",
+      "kind": "geometry_drift",
+      "check": "sample_overlap",
+      "status": "open"
+    },
+    {
+      "id": "P-006",
+      "kind": "geometry_drift",
+      "check": "surface_signature",
+      "status": "open"
+    },
+    {
+      "id": "P-007",
+      "kind": "geometry_drift",
+      "check": "volume",
+      "status": "open"
+    },
+    {
+      "id": "P-008",
+      "kind": "geometry_drift",
+      "check": "sample_overlap",
+      "status": "open"
+    },
+    {
+      "id": "P-009",
+      "kind": "geometry_drift",
+      "check": "surface_signature",
+      "status": "open"
+    },
+    {
+      "id": "P-010",
+      "kind": "geometry_drift",
+      "check": "volume",
+      "status": "open"
+    },
+    {
+      "id": "P-011",
+      "kind": "geometry_drift",
+      "check": "sample_overlap",
+      "status": "open"
+    },
+    {
+      "id": "P-012",
+      "kind": "geometry_drift",
+      "check": "surface_signature",
+      "status": "open"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": "0.8.0",
+  "id": "D-008",
+  "status": "draft",
+  "claim": "判据参数的优先级必须由敏感度数据决定，而非直觉：对 NB=s_time+mu*m_save-n*a*k/T0-R_mix 求偏导，f_A 影响幅度 0.242 > mu 0.132，f_A 看似最该先测。但 f_A 存在稳健区——mu<0.393 时无论 f_A 取何值都不该拆，mu>=1.150 时无论 f_A 取何值都该拆，只有 0.393<=mu<1.150 的模糊区才依赖 f_A。用真实数据（X1C PLA 105W、PLA 0.05元/g、四色方块实测 11.43g/9件盘61min每件）算得 mu 由设备折旧口径决定：折旧>1.367元/h 落入必不拆区，<0.426元/h 落入必拆区，中间才需 f_A。而 X1C 在用户记录里是『设备投入归零』，折旧是会计口径选择、无唯一数据答案。结论：先定折旧口径（决定落在哪个区），再决定是否需要 f_A；拒绝挑一个有利折旧率或拿 R007 演示费率当真实值。",
+  "process": "FDM",
+  "confidence": 0.8,
+  "evidence": {
+    "source_id": "10.1016/j.addma.2018.03.008",
+    "locator": "Table 2; Sec. Results/Printer comparison",
+    "data": "承接 D-007 实测 s_time=0.3353/m_save=0.32；稳健区门槛 0.393/1.150 由 R008 recompute.json 推导"
+  },
+  "model": {
+    "sensitivity": {
+      "f_A_amplitude": 0.242079,
+      "mu_amplitude": 0.131511,
+      "a_amplitude": null,
+      "a_note": "FDM 装配工时实测缺失，按数据纪律不推测范围，故不参与排序",
+      "source": "runs/R009/boxes/act-criteria/sensitivity.json"
+    },
+    "robust_zones": {
+      "mu_below_0p393": "无论 f_A 取何值都不该拆（稳健）",
+      "mu_above_1p150": "无论 f_A 取何值都该拆（稳健）",
+      "mu_in_0p393_to_1p150": "模糊区，结论依赖 f_A，此时才必须实测 f_A"
+    },
+    "real_data_mu": {
+      "electricity_rate_yuan_per_h": 0.063,
+      "material_numerator_yuan_per_part": 0.5715,
+      "scenario_mu_electricity_only": {
+        "单件_仅模型料": 1.63,
+        "单件_含废料": 12.98,
+        "9件盘_仅模型料": 8.92,
+        "9件盘_含分摊废料": 15.83
+      },
+      "note": "仅电费口径不含设备折旧，故这些 mu 是上界；折旧率决定最终落区"
+    },
+    "critical_depreciation": {
+      "above_mu_1p150_always_split_yuan_per_h": 0.4258,
+      "below_mu_0p393_always_no_split_yuan_per_h": 1.3674,
+      "interpretation": "折旧率<0.426 -> 必拆区；>1.367 -> 必不拆区；0.426~1.367 -> 模糊区需 f_A",
+      "source": "runs/R009/boxes/act-criteria/mu_realdata.json"
+    }
+  },
+  "boundaries": [
+    "电价 0.6 元/kWh 是假设项（唯一非实测输入），已标注；改变它只按比例平移两个临界折旧率，不改变『折旧口径决定落区』这一结构",
+    "X1C 购置价在用户记录里明确为『设备投入归零』，因此折旧率无法从数据定出，是会计口径选择；本条拒绝挑一个值当唯一答案",
+    "冲洗废料 79.59g 是换色机制，与 D-007 的支撑节省 m_save 是不同机制，不可混用；单列仅用于算 mu 上界",
+    "R007 演示费率 5/12/35 元/h 无出处，不得当真实值；本条用真实功率与材料价替代",
+    "稳健区门槛 0.393/1.150 依赖 a=0.25h（Objet30 案例，FDM 未实测）与 T0=10h 示例；FDM 装配工时若显著不同，门槛会平移",
+    "本条不推翻 D-007；D-007 的拆件实测与 D-006 的双账公式继续有效，本条只改变『先测什么』的优先级与稳健区用法"
+  ],
+  "counterexamples": [
+    "若有人直接取『仅电费』口径 mu=8.92 就宣布必拆，等于把设备折旧当零——X1C 是真实资产，这是口径作弊",
+    "若有人取折旧 3 元/h 宣布必不拆，同样没有数据依据；本条不给单一折旧答案正是为了避免这种选择性取值",
+    "若 f_A 实测做了 25 次事件却落在 mu 必不拆区（折旧>1.367），这次实测对决策毫无帮助——证明先定折旧口径优先于测 f_A",
+    "若把 79.59g 换色废料当 m_save 支撑节省代入，会把材料账放大数倍，产生假阳性『该拆』"
+  ],
+  "supersedes": null,
+  "verification": {
+    "ingest_confirmed": false,
+    "page": null,
+    "confirmed_by": null
+  },
+  "economics": {
+    "assembly_time": 15,
+    "postprocess_cost": 0,
+    "failure_rate": 0.411
+  },
+  "economics_note": "沿用 D-007 口径。本条新增的是参数优先级与稳健区，不改经济量三件套。",
+  "note": "状态 draft。全部结论由可复现脚本从真实数据推导，唯一假设项（电价）已标注。verdict pass 不等于 verified；入库需按第二大脑规矩讲 3–5 要点并经用户确认。",
+  "real_data_sources": [
+    {
+      "source_id": "internal:x1c-four-color-block-measurement",
+      "locator": "多色手办项目-执行计划.md §2.1",
+      "data": "X1C+AMS 四色方块实测：模型料 11.43g、冲洗废料 79.59g、单件 5h34m、9件盘 61min/件"
+    },
+    {
+      "source_id": "internal:bambu-power-wiki",
+      "locator": "Bambu Lab Wiki 功率参数页 X1/X1C",
+      "data": "X1C PLA 平均功率 105W（中英文页一致）"
+    }
+  ],
+  "supporting_sources": [
+    {
+      "source_id": "10.1111/cgf.12353",
+      "locator": "Abstract",
+      "data": "PackMerger 2014 对照基线：FDM 收益最差"
+    }
+  ]
+}

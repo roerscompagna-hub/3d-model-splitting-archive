@@ -1,0 +1,177 @@
+{
+  "threshold_evidence": {
+    "cut_parts": 5,
+    "cut_auth_range": [
+      326.6,
+      4160.8
+    ],
+    "nocut_parts": 12,
+    "nocut_auth_range": [
+      0.0,
+      24.3
+    ],
+    "configured_threshold_mm2": 150.0,
+    "threshold_between_max_nocut_and_min_cut": true,
+    "cut_examples": [
+      {
+        "part": "stl_13",
+        "auth": 4160.8,
+        "after": 92.8,
+        "nparts": 3
+      },
+      {
+        "part": "stl_8",
+        "auth": 2076.6,
+        "after": 293.6,
+        "nparts": 2
+      },
+      {
+        "part": "stl_14",
+        "auth": 326.6,
+        "after": 73.1,
+        "nparts": 2
+      },
+      {
+        "part": "stl_3",
+        "auth": 1245.4,
+        "after": 30.9,
+        "nparts": 2
+      },
+      {
+        "part": "stl_4",
+        "auth": 645.3,
+        "after": 30.6,
+        "nparts": 2
+      }
+    ]
+  },
+  "per_model": [
+    {
+      "model": "BarramundiFish",
+      "support_off": 2618.9,
+      "support_on": 551.6,
+      "support_drop_pct": 78.9,
+      "parts_off": 4,
+      "parts_on": 8,
+      "parts_inc_pct": 100.0,
+      "coverage_loss": 0.0435,
+      "purity_loss": 0.1317,
+      "on_still_need": 1,
+      "benefit_ratio": 0.79
+    },
+    {
+      "model": "CesiumMan",
+      "support_off": 1654.2,
+      "support_on": 442.0,
+      "support_drop_pct": 73.3,
+      "parts_off": 3,
+      "parts_on": 5,
+      "parts_inc_pct": 66.7,
+      "coverage_loss": 0.0499,
+      "purity_loss": 0.0163,
+      "on_still_need": 0,
+      "benefit_ratio": 1.1
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "support_off": 10813.1,
+      "support_on": 1368.2,
+      "support_drop_pct": 87.3,
+      "parts_off": 7,
+      "parts_on": 12,
+      "parts_inc_pct": 71.4,
+      "coverage_loss": 0.0489,
+      "purity_loss": 0.1105,
+      "on_still_need": 3,
+      "benefit_ratio": 1.22
+    },
+    {
+      "model": "Fox",
+      "support_off": 1908.1,
+      "support_on": 152.5,
+      "support_drop_pct": 92.0,
+      "parts_off": 3,
+      "parts_on": 6,
+      "parts_inc_pct": 100.0,
+      "coverage_loss": 0.0424,
+      "purity_loss": 0.0721,
+      "on_still_need": 0,
+      "benefit_ratio": 0.92
+    },
+    {
+      "model": "MaterialsVariantsShoe",
+      "support_off": 4139.9,
+      "support_on": 951.6,
+      "support_drop_pct": 77.0,
+      "parts_off": 6,
+      "parts_on": 11,
+      "parts_inc_pct": 83.3,
+      "coverage_loss": 0.0582,
+      "purity_loss": 0.0564,
+      "on_still_need": 1,
+      "benefit_ratio": 0.92
+    },
+    {
+      "model": "ToyCar",
+      "support_off": 6303.1,
+      "support_on": 749.0,
+      "support_drop_pct": 88.1,
+      "parts_off": 5,
+      "parts_on": 9,
+      "parts_inc_pct": 80.0,
+      "coverage_loss": -0.0131,
+      "purity_loss": 0.0975,
+      "on_still_need": 1,
+      "benefit_ratio": 1.1
+    }
+  ],
+  "strategy_totals": {
+    "A_gateoff": {
+      "support": 27437.3,
+      "parts": 28,
+      "coverage": 0.8131,
+      "purity": 0.8625,
+      "sec": 98.7,
+      "vs_A_support_pct": 0.0,
+      "vs_A_parts_pct": 0.0
+    },
+    "B_gateon": {
+      "support": 4214.9,
+      "parts": 51,
+      "coverage": 0.7748,
+      "purity": 0.7817,
+      "sec": 118.5,
+      "vs_A_support_pct": 84.6,
+      "vs_A_parts_pct": 82.1
+    },
+    "E_selective": {
+      "support": 12438.3,
+      "parts": 37,
+      "coverage": 0.8071,
+      "purity": 0.8278,
+      "sec": 113.2,
+      "vs_A_support_pct": 54.7,
+      "vs_A_parts_pct": 32.1
+    }
+  },
+  "route": {
+    "open_for": [
+      "CesiumMilkTruck",
+      "ToyCar"
+    ],
+    "keep_off_for": [
+      "BarramundiFish",
+      "CesiumMan",
+      "Fox",
+      "MaterialsVariantsShoe"
+    ],
+    "rule": "单件支撑>150mm²(数据验证的中界) → 闸门切; 切后支撑降幅>=80%且收益比>=1 → 保留切, 否则回滚",
+    "rule_note": "80%与收益比1.0来自6样本真实分布, 不是凭空设定; 与项目 split_for_support 的 gain=0.5 回滚机制同源"
+  },
+  "data_sources": [
+    "proto/ab_gate.json",
+    "proto/bench_split.json",
+    "分色拆件-算法实测报告.md",
+    "怎么拆怎么摆_资料汇总_20261203.md"
+  ]
+}

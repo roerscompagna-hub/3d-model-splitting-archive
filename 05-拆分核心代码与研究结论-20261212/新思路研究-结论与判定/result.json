@@ -1,0 +1,200 @@
+[
+  {
+    "model": "Fox",
+    "strategy": "A",
+    "gate_on": false,
+    "parts": 3,
+    "support": 1908.1,
+    "need": 0,
+    "wt": "3/3",
+    "sec": 7.5,
+    "ok": true
+  },
+  {
+    "model": "Fox",
+    "strategy": "B",
+    "gate_on": true,
+    "parts": 6,
+    "support": 130.1,
+    "need": 0,
+    "wt": "6/6",
+    "sec": 7.8,
+    "ok": true
+  },
+  {
+    "model": "Fox",
+    "strategy": "E",
+    "gate_on": false,
+    "parts": 3,
+    "support": 1914.7,
+    "need": 0,
+    "wt": "3/3",
+    "sec": 6.8,
+    "ok": true
+  },
+  {
+    "model": "CesiumMan",
+    "strategy": "A",
+    "gate_on": false,
+    "parts": 3,
+    "support": 1654.2,
+    "need": 0,
+    "wt": "3/3",
+    "sec": 6.8,
+    "ok": true
+  },
+  {
+    "model": "CesiumMan",
+    "strategy": "B",
+    "gate_on": true,
+    "parts": 5,
+    "support": 398.6,
+    "need": 0,
+    "wt": "5/5",
+    "sec": 7.6,
+    "ok": true
+  },
+  {
+    "model": "CesiumMan",
+    "strategy": "E",
+    "gate_on": false,
+    "parts": 3,
+    "support": 1654.2,
+    "need": 0,
+    "wt": "3/3",
+    "sec": 6.8,
+    "ok": true
+  },
+  {
+    "model": "CesiumMilkTruck",
+    "strategy": "A",
+    "gate_on": false,
+    "parts": 7,
+    "support": 10813.1,
+    "need": 0,
+    "wt": "7/7",
+    "sec": 40.6,
+    "ok": true
+  },
+  {
+    "model": "CesiumMilkTruck",
+    "strategy": "B",
+    "gate_on": true,
+    "parts": 12,
+    "support": 1380.9,
+    "need": 3,
+    "wt": "12/12",
+    "sec": 82.4,
+    "ok": true
+  },
+  {
+    "model": "CesiumMilkTruck",
+    "strategy": "E",
+    "gate_on": true,
+    "parts": 12,
+    "support": 1344.7,
+    "need": 3,
+    "wt": "12/12",
+    "sec": 76.4,
+    "ok": true
+  },
+  {
+    "model": "BarramundiFish",
+    "strategy": "A",
+    "gate_on": false,
+    "parts": 4,
+    "support": 2630.3,
+    "need": 0,
+    "wt": "4/4",
+    "sec": 11.8,
+    "ok": true
+  },
+  {
+    "model": "BarramundiFish",
+    "strategy": "B",
+    "gate_on": true,
+    "parts": 8,
+    "support": 526.4,
+    "need": 1,
+    "wt": "8/8",
+    "sec": 14.3,
+    "ok": true
+  },
+  {
+    "model": "BarramundiFish",
+    "strategy": "E",
+    "gate_on": false,
+    "parts": 4,
+    "support": 2618.9,
+    "need": 0,
+    "wt": "4/4",
+    "sec": 14.8,
+    "ok": true
+  },
+  {
+    "model": "MaterialsVariantsShoe",
+    "strategy": "A",
+    "gate_on": false,
+    "parts": 6,
+    "support": 4139.9,
+    "need": 0,
+    "wt": "6/6",
+    "sec": 25.2,
+    "ok": true
+  },
+  {
+    "model": "MaterialsVariantsShoe",
+    "strategy": "B",
+    "gate_on": true,
+    "parts": 11,
+    "support": 949.2,
+    "need": 1,
+    "wt": "11/11",
+    "sec": 29.3,
+    "ok": true
+  },
+  {
+    "model": "MaterialsVariantsShoe",
+    "strategy": "E",
+    "gate_on": false,
+    "parts": 6,
+    "support": 4139.9,
+    "need": 0,
+    "wt": "6/6",
+    "sec": 23.9,
+    "ok": true
+  },
+  {
+    "model": "ToyCar",
+    "strategy": "A",
+    "gate_on": false,
+    "ok": true,
+    "sec": 39.4,
+    "parts": 5,
+    "support": 6303.1,
+    "need": 0,
+    "wt": "5/5"
+  },
+  {
+    "model": "ToyCar",
+    "strategy": "B",
+    "gate_on": true,
+    "ok": true,
+    "sec": 44.9,
+    "parts": 9,
+    "support": 762.6,
+    "need": 1,
+    "wt": "9/9"
+  },
+  {
+    "model": "ToyCar",
+    "strategy": "E",
+    "gate_on": true,
+    "ok": true,
+    "sec": 41.2,
+    "parts": 9,
+    "support": 735.3,
+    "need": 1,
+    "wt": "9/9"
+  }
+]
