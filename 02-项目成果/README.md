@@ -24,13 +24,10 @@
 | 14-新模型横剖与操作推敲 | `<LOCAL_PATH>` | 1.7 MB |
 | 15-新模型画线分割链路 | `<LOCAL_PATH>` | 139.8 MB |
 | 16-分件Agent | `<LOCAL_PATH>` | 3007.6 MB |
-| 17-私人Agent | `<LOCAL_PATH>` | <0.1 MB |
 | 18-分件Agent内核 | `<LOCAL_PATH>` | 116.1 MB |
 | 19-分件技能 | `<LOCAL_PATH>` | 0.1 MB |
-| 20-可视化Agent工作台 | `<LOCAL_PATH>` | 0.2 MB |
 | 21-目标域候选模型 | `<LOCAL_PATH>` | 134.4 MB |
 | 22-视图驱动分件试跑 | `<LOCAL_PATH>` | 13.2 MB |
-| 23-多智能体工作台源码-D盘workbench | `<LOCAL_PATH>` | 300.9 MB |
 | 论文爬取 | `<LOCAL_PATH>` | 526.9 MB |
 
 其中体积最大的两块是 `16-分件Agent/runs*` 的事件流留痕（约 3 GB）和
